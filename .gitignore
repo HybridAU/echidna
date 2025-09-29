@@ -1,0 +1,6 @@
+build/
+
+.lock-waf_linux_build
+
+# Intellij Junk
+.idea
