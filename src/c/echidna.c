@@ -1,8 +1,24 @@
 # include <pebble.h>
+#include <stddef.h>
+#include <time.h>
 
 static Window *s_main_window;
 static TextLayer *s_time_layer;
 
+
+static void update_time() {
+    time_t temp = time(NULL);
+    struct tm *tick_time = localtime(&temp);
+
+    static char s_buffer[10];
+    strftime(s_buffer, sizeof(s_buffer), "%H:%M:%S", tick_time);
+
+    text_layer_set_text(s_time_layer, s_buffer);
+}
+
+static void tick_handler(struct tm *tick_time, TimeUnits units_changed) {
+    update_time();
+}
 
 static void main_window_load(Window *window) {
     // Get information about the Window
@@ -14,7 +30,6 @@ static void main_window_load(Window *window) {
 
     text_layer_set_background_color(s_time_layer, GColorClear);
     text_layer_set_text_color(s_time_layer, GColorBlack);
-    text_layer_set_text(s_time_layer, "17:32:25");
     text_layer_set_font(s_time_layer, fonts_get_system_font(FONT_KEY_BITHAM_42_BOLD));
     text_layer_set_text_alignment(s_time_layer, GTextAlignmentCenter);
 
@@ -37,6 +52,10 @@ static void init () {
 
     // Show the Window on the watch with animated=true
     window_stack_push(s_main_window, true);
+    update_time();
+
+    // Register with the TickTimerService
+    tick_timer_service_subscribe(SECOND_UNIT, tick_handler);
 }
 
 static void deinit() {
