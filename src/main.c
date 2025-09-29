@@ -1,5 +1,4 @@
-// TODO this is wrong, but it makes autocomple work.
-#include </home/michael/.pebble-sdk/SDKs/4.5/sdk-core/pebble/emery/include/pebble.h>
+#include <pebble.h>
 #include <time.h>
 
 static Window *s_main_window;

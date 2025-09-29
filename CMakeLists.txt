@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 4.1)
+project("./src")
+
+set(CMAKE_C_STANDARD 11)
+
+include_directories("~/.pebble-sdk/SDKs/4.5/sdk-core/pebble/emery/include")
+add_executable(new_target src/main.c)
