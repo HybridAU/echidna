@@ -3,6 +3,8 @@
 #include <time.h>
 
 static Window *s_main_window;
+static TextLayer *s_day_of_week_layer;
+static TextLayer *s_name_of_month_layer;
 static TextLayer *s_time_layer;
 static TextLayer *s_date_layer;
 static GFont s_time_font;
@@ -12,15 +14,24 @@ static void update_time() {
     time_t temp = time(NULL);
     struct tm *tick_time = localtime(&temp);
 
+    // Day of week
+    static char day_of_week_buffer[10];
+    strftime(day_of_week_buffer, sizeof(day_of_week_buffer), "%a", tick_time);
+    text_layer_set_text(s_day_of_week_layer, day_of_week_buffer);
+
+    // Name of month
+    static char name_of_month_buffer[10];
+    strftime(name_of_month_buffer, sizeof(name_of_month_buffer), "%b", tick_time);
+    text_layer_set_text(s_name_of_month_layer, name_of_month_buffer);
+
+    // Time
     static char time_buffer[10];
     strftime(time_buffer, sizeof(time_buffer), "%H:%M:%S", tick_time);
-
     text_layer_set_text(s_time_layer, time_buffer);
 
+    // ISO date
     static char date_buffer[12];
     strftime(date_buffer, sizeof(date_buffer), "%F", tick_time);
-
-    text_layer_set_text(s_time_layer, time_buffer);
     text_layer_set_text(s_date_layer, date_buffer);
 }
 
@@ -35,6 +46,21 @@ static void main_window_load(Window *window) {
     Layer *window_layer = window_get_root_layer(window);
     GRect bounds = layer_get_bounds(window_layer);
 
+    // Create the TextLayer for day of the week
+    s_day_of_week_layer = text_layer_create(GRect(0, 50, 100, 30));
+    text_layer_set_background_color(s_day_of_week_layer, GColorClear);
+    text_layer_set_text_color(s_day_of_week_layer, GColorBlack);
+    text_layer_set_font(s_day_of_week_layer, fonts_get_system_font(FONT_KEY_ROBOTO_CONDENSED_21));
+    text_layer_set_text_alignment(s_day_of_week_layer, GTextAlignmentCenter);
+    layer_add_child(window_layer, text_layer_get_layer(s_day_of_week_layer));
+
+    // Create the TextLayer for time
+    s_name_of_month_layer = text_layer_create(GRect(100, 50, 100, 30));
+    text_layer_set_background_color(s_name_of_month_layer, GColorClear);
+    text_layer_set_text_color(s_name_of_month_layer, GColorBlack);
+    text_layer_set_font(s_name_of_month_layer, fonts_get_system_font(FONT_KEY_ROBOTO_CONDENSED_21));
+    text_layer_set_text_alignment(s_name_of_month_layer, GTextAlignmentCenter);
+    layer_add_child(window_layer, text_layer_get_layer(s_name_of_month_layer));
 
     // Create the TextLayer for time
     s_time_layer = text_layer_create(GRect(0, bounds.size.h / 2 - 25, bounds.size.w, 50));
