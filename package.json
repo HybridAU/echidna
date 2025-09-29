@@ -24,7 +24,13 @@
       "dummy"
     ],
     "resources": {
-      "media": []
+      "media": [
+        {
+          "type": "font",
+          "name": "SEVEN_SEGMENT_48",
+          "file": "fonts/7segment.ttf"
+        }
+      ]
     }
   }
 }
