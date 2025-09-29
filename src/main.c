@@ -6,7 +6,35 @@ static TextLayer *s_day_of_week_layer;
 static TextLayer *s_name_of_month_layer;
 static TextLayer *s_time_layer;
 static TextLayer *s_date_layer;
+
 static GFont s_time_font;
+
+// Battery stuff, move to its own file later
+static int s_battery_level;
+static Layer *s_battery_layer;
+
+static void battery_callback(BatteryChargeState state) {
+    // Record the new battery level
+    s_battery_level = state.charge_percent;
+    // Update meter
+    layer_mark_dirty(s_battery_layer);
+}
+
+
+static void battery_update_proc(Layer *layer, GContext *ctx) {
+    GRect bounds = layer_get_bounds(layer);
+
+    // Find the width of the bar (total width = 114px)
+    int width = (s_battery_level * 114) / 100;
+
+    // Draw the background
+    graphics_context_set_fill_color(ctx, GColorBlack);
+    graphics_fill_rect(ctx, bounds, 0, GCornerNone);
+
+    // Draw the bar
+    graphics_context_set_fill_color(ctx, GColorWhite);
+    graphics_fill_rect(ctx, GRect(0, 0, width, bounds.size.h), 0, GCornerNone);
+}
 
 
 static void update_time() {
@@ -44,6 +72,14 @@ static void main_window_load(Window *window) {
     // Get information about the Window
     Layer *window_layer = window_get_root_layer(window);
     GRect bounds = layer_get_bounds(window_layer);
+
+    // Battery
+    // Create battery meter Layer
+    s_battery_layer = layer_create(GRect(15, 25, bounds.size.w - 30, 2));
+    layer_set_update_proc(s_battery_layer, battery_update_proc);
+
+    // Add to Window
+    layer_add_child(window_get_root_layer(window), s_battery_layer);
 
     // Create the TextLayer for day of the week
     s_day_of_week_layer = text_layer_create(GRect(0, 50, 100, 30));
@@ -98,12 +134,17 @@ static void init () {
 
     // Register with the TickTimerService
     tick_timer_service_subscribe(SECOND_UNIT, tick_handler);
+
+    // Register for battery level updates
+    battery_state_service_subscribe(battery_callback);
+    battery_callback(battery_state_service_peek());
 }
 
 static void deinit() {
     // Destroy Window
     window_destroy(s_main_window);
     text_layer_destroy(s_time_layer);
+    layer_destroy(s_battery_layer);
 }
 
 int main(void) {
