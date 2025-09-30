@@ -1,7 +1,7 @@
-#include <pebble.h>
 #include <time.h>
+#include <pebble.h>
+#include <window.h>
 
-static Window *s_main_window;
 static TextLayer *s_day_of_week_layer;
 static TextLayer *s_name_of_month_layer;
 static TextLayer *s_time_layer;
@@ -120,16 +120,16 @@ static void main_window_unload(Window *window) {
 
 static void init () {
     // Create main Window element and assign to pointer0
-    s_main_window = window_create();
+    main_window = window_create();
 
     // Set handlers to manage the elements inside the Window
-    window_set_window_handlers(s_main_window, (WindowHandlers) {
+    window_set_window_handlers(main_window, (WindowHandlers) {
       .load = main_window_load,
       .unload = main_window_unload
     });
 
     // Show the Window on the watch with animated=true
-    window_stack_push(s_main_window, true);
+    window_stack_push(main_window, true);
     update_time();
 
     // Register with the TickTimerService
@@ -142,13 +142,15 @@ static void init () {
 
 static void deinit() {
     // Destroy Window
-    window_destroy(s_main_window);
+    window_destroy(main_window);
     text_layer_destroy(s_time_layer);
     layer_destroy(s_battery_layer);
 }
 
 int main(void) {
+    window_init();
     init();
     app_event_loop();
+    window_deinit();
     deinit();
 }
