@@ -4,7 +4,10 @@ project("./src")
 set(CMAKE_C_STANDARD 11)
 
 include_directories("~/.pebble-sdk/SDKs/4.5/sdk-core/pebble/emery/include" src)
-add_executable(new_target
-        src/main.c
-        src/battery.c
-        src/battery.h)
+add_executable(target
+    src/main.c
+    src/battery.c
+    src/battery.h
+    src/window.c
+    src/window.h
+)
