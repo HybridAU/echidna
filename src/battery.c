@@ -36,13 +36,13 @@ static void battery_update_proc(Layer *layer, GContext *ctx) {
     else if (s_battery_level >= 30) {
         graphics_context_set_fill_color(ctx, GColorChromeYellow);
     }
-    else if (s_battery_level >= 25) {
+    else if (s_battery_level >= 20) {
         graphics_context_set_fill_color(ctx, GColorOrange);
     }
-    else if (s_battery_level >= 20) {
+    else if (s_battery_level >= 10) {
         graphics_context_set_fill_color(ctx, GColorRed);
     }
-    else if (s_battery_level >= 10) {
+    else { // less than 10%
         graphics_context_set_fill_color(ctx, GColorDarkCandyAppleRed);
     }
     graphics_fill_rect(ctx, GRect(40, 25-height, 10, height), 0, GCornerNone);
