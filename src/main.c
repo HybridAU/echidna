@@ -96,7 +96,10 @@ static void init () {
 
 static void deinit() {
     main_window_unload(main_window);
+    text_layer_destroy(s_day_of_week_layer);
+    text_layer_destroy(s_name_of_month_layer);
     text_layer_destroy(s_time_layer);
+    text_layer_destroy(s_date_layer);
 }
 
 int main(void) {
