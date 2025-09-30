@@ -16,7 +16,7 @@ static void battery_update_proc(Layer *layer, GContext *ctx) {
     GRect bounds = layer_get_bounds(layer);
 
     // Find the width of the bar (total width = 114px)
-    int width = (s_battery_level * 114) / 100;
+    int width = (s_battery_level * 170) / 100;
 
     // Draw the background
     graphics_context_set_fill_color(ctx, GColorBlack);
