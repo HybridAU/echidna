@@ -49,19 +49,19 @@ static void main_window_load(Window *window) {
     GRect bounds = layer_get_bounds(window_layer);
 
     // Create the TextLayer for day of the week
-    s_day_of_week_layer = text_layer_create(GRect(0, 50, 100, 30));
+    s_day_of_week_layer = text_layer_create(GRect(15, 50, 50, 30));
     text_layer_set_background_color(s_day_of_week_layer, GColorClear);
     text_layer_set_text_color(s_day_of_week_layer, GColorBlack);
     text_layer_set_font(s_day_of_week_layer, fonts_get_system_font(FONT_KEY_ROBOTO_CONDENSED_21));
-    text_layer_set_text_alignment(s_day_of_week_layer, GTextAlignmentCenter);
+    text_layer_set_text_alignment(s_day_of_week_layer, GTextAlignmentLeft);
     layer_add_child(window_layer, text_layer_get_layer(s_day_of_week_layer));
 
     // Create the TextLayer for time
-    s_name_of_month_layer = text_layer_create(GRect(100, 50, 100, 30));
+    s_name_of_month_layer = text_layer_create(GRect(135, 50, 50, 30));
     text_layer_set_background_color(s_name_of_month_layer, GColorClear);
     text_layer_set_text_color(s_name_of_month_layer, GColorBlack);
     text_layer_set_font(s_name_of_month_layer, fonts_get_system_font(FONT_KEY_ROBOTO_CONDENSED_21));
-    text_layer_set_text_alignment(s_name_of_month_layer, GTextAlignmentCenter);
+    text_layer_set_text_alignment(s_name_of_month_layer, GTextAlignmentRight);
     layer_add_child(window_layer, text_layer_get_layer(s_name_of_month_layer));
 
     // Create the TextLayer for time
