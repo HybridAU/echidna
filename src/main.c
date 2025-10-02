@@ -2,15 +2,16 @@
 
 #include <pebble.h>
 
-#include <window.h>
 #include <battery.h>
+#include <fonts.h>
+#include <window.h>
 
 static TextLayer *s_day_of_week_layer;
 static TextLayer *s_name_of_month_layer;
 static TextLayer *s_time_layer;
+static TextLayer *s_am_pm_layer;
+static TextLayer *s_seconds_layer;
 static TextLayer *s_date_layer;
-
-static GFont s_time_font;
 
 static void update_time() {
     time_t temp = time(NULL);
@@ -28,8 +29,18 @@ static void update_time() {
 
     // Time
     static char time_buffer[10];
-    strftime(time_buffer, sizeof(time_buffer), "%H:%M:%S", tick_time);
+    strftime(time_buffer, sizeof(time_buffer), clock_is_24h_style() ? "%H:%M" : "%l:%M", tick_time);
     text_layer_set_text(s_time_layer, time_buffer);
+
+    // AM/PM indicator
+    static char am_pm_buffer[10];
+    strftime(am_pm_buffer, sizeof(am_pm_buffer), clock_is_24h_style() ? " " : " %p", tick_time);
+    text_layer_set_text(s_am_pm_layer, am_pm_buffer);
+
+    // Seconds
+    static char seconds_buffer[10];
+    strftime(seconds_buffer, sizeof(seconds_buffer), ":%S", tick_time);
+    text_layer_set_text(s_seconds_layer, seconds_buffer);
 
     // ISO date
     static char date_buffer[12];
@@ -42,8 +53,6 @@ static void tick_handler(struct tm *tick_time, TimeUnits units_changed) {
 }
 
 static void main_window_load(Window *window) {
-    s_time_font = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_SEVEN_SEGMENT_48));
-
     // Get information about the Window
     Layer *window_layer = window_get_root_layer(window);
     GRect bounds = layer_get_bounds(window_layer);
@@ -65,12 +74,28 @@ static void main_window_load(Window *window) {
     layer_add_child(window_layer, text_layer_get_layer(s_name_of_month_layer));
 
     // Create the TextLayer for time
-    s_time_layer = text_layer_create(GRect(0, bounds.size.h / 2 - 25, bounds.size.w, 50));
+    s_time_layer = text_layer_create(GRect(0, bounds.size.h/2 - 42/2, 153, 42));
     text_layer_set_background_color(s_time_layer, GColorClear);
     text_layer_set_text_color(s_time_layer, GColorBlack);
-    text_layer_set_font(s_time_layer, s_time_font);
-    text_layer_set_text_alignment(s_time_layer, GTextAlignmentCenter);
+    text_layer_set_font(s_time_layer, font_time);
+    text_layer_set_text_alignment(s_time_layer, GTextAlignmentRight);
     layer_add_child(window_layer, text_layer_get_layer(s_time_layer));
+
+    // Create the TextLayer for AM/PM
+    s_am_pm_layer = text_layer_create(GRect(153, 93, 47, 20));
+    text_layer_set_background_color(s_am_pm_layer, GColorClear);
+    text_layer_set_text_color(s_am_pm_layer, GColorBlack);
+    text_layer_set_font(s_am_pm_layer, font_am_pm);
+    text_layer_set_text_alignment(s_am_pm_layer, GTextAlignmentLeft);
+    layer_add_child(window_layer, text_layer_get_layer(s_am_pm_layer));
+
+    // Create the TextLayer for seconds
+    s_seconds_layer = text_layer_create(GRect(153, 116, 47, 20));
+    text_layer_set_background_color(s_seconds_layer, GColorClear);
+    text_layer_set_text_color(s_seconds_layer, GColorBlack);
+    text_layer_set_font(s_seconds_layer, font_seconds);
+    text_layer_set_text_alignment(s_seconds_layer, GTextAlignmentLeft);
+    layer_add_child(window_layer, text_layer_get_layer(s_seconds_layer));
 
     // Create the TextLayer for date
     s_date_layer = text_layer_create(GRect(0, bounds.size.h / 2 - 25 + 75, bounds.size.w, 50));
@@ -79,10 +104,6 @@ static void main_window_load(Window *window) {
     text_layer_set_font(s_date_layer, fonts_get_system_font(FONT_KEY_LECO_28_LIGHT_NUMBERS));
     text_layer_set_text_alignment(s_date_layer, GTextAlignmentCenter);
     layer_add_child(window_layer, text_layer_get_layer(s_date_layer));
-}
-
-static void main_window_unload(Window *window) {
-    fonts_unload_custom_font(s_time_font);
 }
 
 static void init () {
@@ -95,19 +116,22 @@ static void init () {
 }
 
 static void deinit() {
-    main_window_unload(main_window);
     text_layer_destroy(s_day_of_week_layer);
     text_layer_destroy(s_name_of_month_layer);
     text_layer_destroy(s_time_layer);
+    text_layer_destroy(s_am_pm_layer);
+    text_layer_destroy(s_seconds_layer);
     text_layer_destroy(s_date_layer);
 }
 
 int main(void) {
     window_init();
+    fonts_init();
     battery_init();
     init();
     app_event_loop();
     window_deinit();
+    fonts_deinit();
     battery_deinit();
     deinit();
 }

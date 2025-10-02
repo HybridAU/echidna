@@ -1,6 +1,7 @@
 build/
 
 .lock-waf_linux_build
+/resources/fonts/fonts-DSEG_v046.zip
 
 # Intellij Junk
 .idea

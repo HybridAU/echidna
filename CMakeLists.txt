@@ -10,4 +10,6 @@ add_executable(target
     src/battery.h
     src/window.c
     src/window.h
+    src/fonts.c
+    src/fonts.h
 )

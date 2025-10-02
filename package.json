@@ -22,9 +22,28 @@
     "resources": {
       "media": [
         {
+          "name": "DSEG_SEVEN_BOLD_42",
+          "characterRegex": "[~:0-9]",
           "type": "font",
-          "name": "SEVEN_SEGMENT_48",
-          "file": "fonts/7segment.ttf"
+          "file": "fonts/DSEG7ClassicMini-Bold.ttf"
+        },
+        {
+          "name": "DSEG_SEVEN_BOLD_20",
+          "characterRegex": "[~:0-9]",
+          "type": "font",
+          "file": "fonts/DSEG7ClassicMini-Bold.ttf"
+        },
+        {
+          "name": "DSEG_FOURTEEN_20",
+          "characterRegex": "[~APM ]",
+          "type": "font",
+          "file": "fonts/DSEG14ClassicMini-Regular.ttf"
+        },
+        {
+          "file": "images/logo.png",
+          "menuIcon": true,
+          "name": "IMAGE_MENU_ICON",
+          "type": "png"
         }
       ]
     }
