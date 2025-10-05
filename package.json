@@ -14,7 +14,7 @@
       "emery"
     ],
     "watchapp": {
-      "watchface": true
+      "watchface": false
     },
     "messageKeys": [
       "dummy"

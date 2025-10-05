@@ -1,9 +1,11 @@
+#include <stdbool.h>
 #include <time.h>
 
 #include <pebble.h>
 
 #include <battery.h>
 #include <fonts.h>
+#include <main.h>
 #include <window.h>
 
 static TextLayer *s_day_of_week_layer;
@@ -13,7 +15,12 @@ static TextLayer *s_am_pm_layer;
 static TextLayer *s_seconds_layer;
 static TextLayer *s_date_layer;
 
+static bool show_seconds = true;
+static int show_seconds_remaining = 10;
+
+
 static void update_time() {
+    APP_LOG(APP_LOG_LEVEL_DEBUG, "Seconds remaining %d", show_seconds_remaining);
     time_t temp = time(NULL);
     struct tm *tick_time = localtime(&temp);
 
@@ -38,9 +45,22 @@ static void update_time() {
     text_layer_set_text(s_am_pm_layer, am_pm_buffer);
 
     // Seconds
-    static char seconds_buffer[10];
-    strftime(seconds_buffer, sizeof(seconds_buffer), ":%S", tick_time);
-    text_layer_set_text(s_seconds_layer, seconds_buffer);
+    if (show_seconds) {
+        static char seconds_buffer[10];
+        strftime(seconds_buffer, sizeof(seconds_buffer), ":%S", tick_time);
+        text_layer_set_text(s_seconds_layer, seconds_buffer);
+        text_layer_set_text_color(s_seconds_layer, GColorBlack);
+        show_seconds_remaining -= 1;
+        if (show_seconds_remaining == 0) {
+            show_seconds = false;
+            APP_LOG(APP_LOG_LEVEL_DEBUG, "Set to false");
+            tick_timer_service_subscribe(MINUTE_UNIT, tick_handler);
+        }
+    } else {
+        text_layer_set_text(s_seconds_layer, ":88");
+        text_layer_set_text_color(s_seconds_layer, GColorLightGray);
+
+    }
 
     // ISO date
     static char date_buffer[12];
@@ -48,8 +68,23 @@ static void update_time() {
     text_layer_set_text(s_date_layer, date_buffer);
 }
 
-static void tick_handler(struct tm *tick_time, TimeUnits units_changed) {
+void tick_handler(struct tm *tick_time, TimeUnits units_changed) {
     update_time();
+}
+
+static void click_handler() {
+    show_seconds = true;
+    show_seconds_remaining = 10;
+    update_time();
+    tick_timer_service_subscribe(SECOND_UNIT, tick_handler);
+}
+
+static void click_config_provider(void *context) {
+    // All buttons trigger the same handler
+    window_single_click_subscribe(BUTTON_ID_SELECT, click_handler);
+    window_single_click_subscribe(BUTTON_ID_UP, click_handler);
+    window_single_click_subscribe(BUTTON_ID_DOWN, click_handler);
+    window_single_click_subscribe(BUTTON_ID_BACK, click_handler);
 }
 
 static void main_window_load(Window *window) {
@@ -107,6 +142,7 @@ static void main_window_load(Window *window) {
 }
 
 static void init () {
+    window_set_click_config_provider(main_window, click_config_provider);
     main_window_load(main_window);
     // Show the Window on the watch with animated=true
     update_time();
