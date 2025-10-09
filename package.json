@@ -6,7 +6,7 @@
   "private": true,
   "dependencies": {},
   "pebble": {
-    "displayName": "echidna",
+    "displayName": "Echidna",
     "uuid": "d174df6e-1bbc-4ef9-a509-a9c2accc9f1f",
     "sdkVersion": "3",
     "enableMultiJS": true,
