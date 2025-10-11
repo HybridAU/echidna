@@ -5,8 +5,8 @@
 #include <window.h>
 
 
-static BitmapLayer *s_background_layer, *s_bt_icon_layer;
-static GBitmap *s_background_bitmap, *s_bt_icon_bitmap;
+static BitmapLayer *s_bt_icon_layer;
+static GBitmap *s_bt_icon_bitmap;
 
 static void bluetooth_callback(bool connected) {
     layer_set_hidden(bitmap_layer_get_layer(s_bt_icon_layer), connected);
