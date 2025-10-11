@@ -47,7 +47,7 @@
         {
           "type": "bitmap",
           "name": "IMAGE_BT_ICON",
-          "file": "bt-icon.png"
+          "file": "images/bt-icon.png"
         }
       ]
     }

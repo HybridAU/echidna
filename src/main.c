@@ -3,6 +3,7 @@
 #include <pebble.h>
 
 #include <battery.h>
+#include <bluetooth.h>
 #include <fonts.h>
 #include <window.h>
 
@@ -142,10 +143,12 @@ int main(void) {
     window_init();
     fonts_init();
     battery_init();
+    bluetooth_init();
     init();
     app_event_loop();
     window_deinit();
     fonts_deinit();
     battery_deinit();
+    bluetooth_deinit();
     deinit();
 }
