@@ -35,7 +35,6 @@
         },
         {
           "name": "DSEG_FOURTEEN_20",
-          "characterRegex": "[~APM ]",
           "type": "font",
           "file": "fonts/DSEG14ClassicMini-Regular.ttf"
         },

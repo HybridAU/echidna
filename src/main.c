@@ -13,6 +13,18 @@ static TextLayer *s_am_pm_layer;
 static TextLayer *s_seconds_layer;
 static TextLayer *s_date_layer;
 
+void replace_letter_s(char *str) {
+    // I'm not a fan of the way the letter "S" renders in the DSEG 14 font,
+    // so I'll switch it out to the number five.
+    char letter_s = 'S';
+    char number_5 = '5';
+    for (int i = 0; str[i] != '\0'; i++) {
+        if (str[i] == letter_s) {
+            str[i] = number_5;
+        }
+    }
+}
+
 static void update_time() {
     time_t temp = time(NULL);
     struct tm *tick_time = localtime(&temp);
@@ -20,11 +32,13 @@ static void update_time() {
     // Day of week
     static char day_of_week_buffer[10];
     strftime(day_of_week_buffer, sizeof(day_of_week_buffer), "%a", tick_time);
+    replace_letter_s(day_of_week_buffer);
     text_layer_set_text(s_day_of_week_layer, day_of_week_buffer);
 
     // Name of month
     static char name_of_month_buffer[10];
     strftime(name_of_month_buffer, sizeof(name_of_month_buffer), "%b", tick_time);
+    replace_letter_s(name_of_month_buffer);
     text_layer_set_text(s_name_of_month_layer, name_of_month_buffer);
 
     // Time
@@ -58,18 +72,18 @@ static void main_window_load(Window *window) {
     GRect bounds = layer_get_bounds(window_layer);
 
     // Create the TextLayer for day of the week
-    s_day_of_week_layer = text_layer_create(GRect(15, 50, 50, 30));
+    s_day_of_week_layer = text_layer_create(GRect(15, 50, 50, 20));
     text_layer_set_background_color(s_day_of_week_layer, GColorClear);
     text_layer_set_text_color(s_day_of_week_layer, GColorBlack);
-    text_layer_set_font(s_day_of_week_layer, fonts_get_system_font(FONT_KEY_ROBOTO_CONDENSED_21));
+    text_layer_set_font(s_day_of_week_layer, font_small);
     text_layer_set_text_alignment(s_day_of_week_layer, GTextAlignmentLeft);
     layer_add_child(window_layer, text_layer_get_layer(s_day_of_week_layer));
 
-    // Create the TextLayer for time
-    s_name_of_month_layer = text_layer_create(GRect(135, 50, 50, 30));
+    // Create the TextLayer month
+    s_name_of_month_layer = text_layer_create(GRect(135, 50, 50, 20));
     text_layer_set_background_color(s_name_of_month_layer, GColorClear);
     text_layer_set_text_color(s_name_of_month_layer, GColorBlack);
-    text_layer_set_font(s_name_of_month_layer, fonts_get_system_font(FONT_KEY_ROBOTO_CONDENSED_21));
+    text_layer_set_font(s_name_of_month_layer, font_small);
     text_layer_set_text_alignment(s_name_of_month_layer, GTextAlignmentRight);
     layer_add_child(window_layer, text_layer_get_layer(s_name_of_month_layer));
 
@@ -85,7 +99,7 @@ static void main_window_load(Window *window) {
     s_am_pm_layer = text_layer_create(GRect(153, 93, 47, 20));
     text_layer_set_background_color(s_am_pm_layer, GColorClear);
     text_layer_set_text_color(s_am_pm_layer, GColorBlack);
-    text_layer_set_font(s_am_pm_layer, font_am_pm);
+    text_layer_set_font(s_am_pm_layer, font_small);
     text_layer_set_text_alignment(s_am_pm_layer, GTextAlignmentLeft);
     layer_add_child(window_layer, text_layer_get_layer(s_am_pm_layer));
 
