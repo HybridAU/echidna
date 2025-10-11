@@ -12,4 +12,6 @@ add_executable(target
     src/window.h
     src/fonts.c
     src/fonts.h
+    src/bluetooth.c
+    src/bluetooth.h
 )

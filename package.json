@@ -43,6 +43,11 @@
           "menuIcon": true,
           "name": "IMAGE_MENU_ICON",
           "type": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "IMAGE_BT_ICON",
+          "file": "bt-icon.png"
         }
       ]
     }
