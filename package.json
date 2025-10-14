@@ -2,9 +2,16 @@
   "name": "echidna",
   "author": "Michael Van Delft",
   "version": "1.0.0",
-  "keywords": ["pebble-app"],
+  "keywords": [
+    "pebble-app"
+  ],
   "private": true,
-  "dependencies": {},
+  "dependencies": {
+    "pebble-clay": "^1.0.4"
+  },
+  "capabilities": [
+    "configurable"
+  ],
   "pebble": {
     "displayName": "Echidna",
     "uuid": "d174df6e-1bbc-4ef9-a509-a9c2accc9f1f",
@@ -17,7 +24,8 @@
       "watchface": true
     },
     "messageKeys": [
-      "dummy"
+      "text_color",
+      "show_seconds"
     ],
     "resources": {
       "media": [

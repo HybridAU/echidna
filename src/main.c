@@ -5,7 +5,9 @@
 #include <battery.h>
 #include <bluetooth.h>
 #include <fonts.h>
+#include <settings.h>
 #include <window.h>
+
 
 static TextLayer *s_day_of_week_layer;
 static TextLayer *s_name_of_month_layer;
@@ -61,6 +63,9 @@ static void update_time() {
     static char date_buffer[12];
     strftime(date_buffer, sizeof(date_buffer), "%F", tick_time);
     text_layer_set_text(s_date_layer, date_buffer);
+
+    // TODO temp just testing
+    text_layer_set_text_color(s_time_layer, settings_text_color);
 }
 
 static void tick_handler(struct tm *tick_time, TimeUnits units_changed) {
@@ -91,7 +96,7 @@ static void main_window_load(Window *window) {
     // Create the TextLayer for time
     s_time_layer = text_layer_create(GRect(0, bounds.size.h/2 - 42/2, 153, 42));
     text_layer_set_background_color(s_time_layer, GColorClear);
-    text_layer_set_text_color(s_time_layer, GColorBlack);
+    text_layer_set_text_color(s_time_layer, settings_text_color);
     text_layer_set_font(s_time_layer, font_time);
     text_layer_set_text_alignment(s_time_layer, GTextAlignmentRight);
     layer_add_child(window_layer, text_layer_get_layer(s_time_layer));
@@ -142,12 +147,14 @@ static void deinit() {
 int main(void) {
     window_init();
     fonts_init();
+    settings_init();
     battery_init();
     bluetooth_init();
     init();
     app_event_loop();
     window_deinit();
     fonts_deinit();
+    settings_deinit();
     battery_deinit();
     bluetooth_deinit();
     deinit();
