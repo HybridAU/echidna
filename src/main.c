@@ -65,7 +65,7 @@ static void update_time() {
     text_layer_set_text(s_date_layer, date_buffer);
 
     // TODO temp just testing
-    text_layer_set_text_color(s_time_layer, settings_text_color);
+    text_layer_set_text_color(s_time_layer, settings.text_color);
 }
 
 static void tick_handler(struct tm *tick_time, TimeUnits units_changed) {
@@ -96,7 +96,7 @@ static void main_window_load(Window *window) {
     // Create the TextLayer for time
     s_time_layer = text_layer_create(GRect(0, bounds.size.h/2 - 42/2, 153, 42));
     text_layer_set_background_color(s_time_layer, GColorClear);
-    text_layer_set_text_color(s_time_layer, settings_text_color);
+    text_layer_set_text_color(s_time_layer, settings.text_color);
     text_layer_set_font(s_time_layer, font_time);
     text_layer_set_text_alignment(s_time_layer, GTextAlignmentRight);
     layer_add_child(window_layer, text_layer_get_layer(s_time_layer));
