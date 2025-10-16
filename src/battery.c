@@ -1,7 +1,8 @@
 #include <stdio.h>
 #include <pebble.h>
 
-#include "window.h"
+#include <settings.h>
+#include <window.h>
 
 static int s_battery_level;
 static Layer *s_battery_layer;
@@ -60,7 +61,7 @@ void battery_init() {
     // Add battery percentage as text
     s_battery_percentage_layer = text_layer_create(GRect(0, 2, 35, 27));
     text_layer_set_background_color(s_battery_percentage_layer, GColorClear);
-    text_layer_set_text_color(s_battery_percentage_layer, GColorBlack);
+    text_layer_set_text_color(s_battery_percentage_layer, settings.text_color);
     text_layer_set_font(s_battery_percentage_layer, fonts_get_system_font(FONT_KEY_GOTHIC_18));
     text_layer_set_text_alignment(s_battery_percentage_layer, GTextAlignmentRight);
     layer_add_child(s_battery_layer, text_layer_get_layer(s_battery_percentage_layer));

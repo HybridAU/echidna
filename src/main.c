@@ -63,9 +63,6 @@ static void update_time() {
     static char date_buffer[12];
     strftime(date_buffer, sizeof(date_buffer), "%F", tick_time);
     text_layer_set_text(s_date_layer, date_buffer);
-
-    // TODO temp just testing
-    text_layer_set_text_color(s_time_layer, settings.text_color);
 }
 
 static void tick_handler(struct tm *tick_time, TimeUnits units_changed) {
@@ -80,7 +77,7 @@ static void main_window_load(Window *window) {
     // Create the TextLayer for day of the week
     s_day_of_week_layer = text_layer_create(GRect(15, 50, 50, 20));
     text_layer_set_background_color(s_day_of_week_layer, GColorClear);
-    text_layer_set_text_color(s_day_of_week_layer, GColorBlack);
+    text_layer_set_text_color(s_day_of_week_layer, settings.text_color);
     text_layer_set_font(s_day_of_week_layer, font_small);
     text_layer_set_text_alignment(s_day_of_week_layer, GTextAlignmentLeft);
     layer_add_child(window_layer, text_layer_get_layer(s_day_of_week_layer));
@@ -88,7 +85,7 @@ static void main_window_load(Window *window) {
     // Create the TextLayer month
     s_name_of_month_layer = text_layer_create(GRect(135, 50, 50, 20));
     text_layer_set_background_color(s_name_of_month_layer, GColorClear);
-    text_layer_set_text_color(s_name_of_month_layer, GColorBlack);
+    text_layer_set_text_color(s_name_of_month_layer, settings.text_color);
     text_layer_set_font(s_name_of_month_layer, font_small);
     text_layer_set_text_alignment(s_name_of_month_layer, GTextAlignmentRight);
     layer_add_child(window_layer, text_layer_get_layer(s_name_of_month_layer));
@@ -104,7 +101,7 @@ static void main_window_load(Window *window) {
     // Create the TextLayer for AM/PM
     s_am_pm_layer = text_layer_create(GRect(153, 93, 47, 20));
     text_layer_set_background_color(s_am_pm_layer, GColorClear);
-    text_layer_set_text_color(s_am_pm_layer, GColorBlack);
+    text_layer_set_text_color(s_am_pm_layer, settings.text_color);
     text_layer_set_font(s_am_pm_layer, font_small);
     text_layer_set_text_alignment(s_am_pm_layer, GTextAlignmentLeft);
     layer_add_child(window_layer, text_layer_get_layer(s_am_pm_layer));
@@ -112,7 +109,7 @@ static void main_window_load(Window *window) {
     // Create the TextLayer for seconds
     s_seconds_layer = text_layer_create(GRect(153, 116, 47, 20));
     text_layer_set_background_color(s_seconds_layer, GColorClear);
-    text_layer_set_text_color(s_seconds_layer, GColorBlack);
+    text_layer_set_text_color(s_seconds_layer, settings.text_color);
     text_layer_set_font(s_seconds_layer, font_seconds);
     text_layer_set_text_alignment(s_seconds_layer, GTextAlignmentLeft);
     layer_add_child(window_layer, text_layer_get_layer(s_seconds_layer));
@@ -120,7 +117,7 @@ static void main_window_load(Window *window) {
     // Create the TextLayer for date
     s_date_layer = text_layer_create(GRect(0, bounds.size.h / 2 - 25 + 75, bounds.size.w, 50));
     text_layer_set_background_color(s_date_layer, GColorClear);
-    text_layer_set_text_color(s_date_layer, GColorBlack);
+    text_layer_set_text_color(s_date_layer, settings.text_color);
     text_layer_set_font(s_date_layer, fonts_get_system_font(FONT_KEY_LECO_28_LIGHT_NUMBERS));
     text_layer_set_text_alignment(s_date_layer, GTextAlignmentCenter);
     layer_add_child(window_layer, text_layer_get_layer(s_date_layer));
