@@ -16,6 +16,8 @@ static TextLayer *s_am_pm_layer;
 static TextLayer *s_seconds_layer;
 static TextLayer *s_date_layer;
 
+static bool s_center_main_time;
+
 void replace_letter_s(char *str) {
     // I'm not a fan of the way the letter "S" renders in the DSEG 14 font,
     // so I'll switch it out to the number five.
@@ -56,7 +58,7 @@ static void update_time() {
 
     // Seconds
     static char seconds_buffer[10];
-    strftime(seconds_buffer, sizeof(seconds_buffer), ":%S", tick_time);
+    strftime(seconds_buffer, sizeof(seconds_buffer), settings.show_seconds ? ":%S" : "", tick_time);
     text_layer_set_text(s_seconds_layer, seconds_buffer);
 
     // ISO date
@@ -67,6 +69,27 @@ static void update_time() {
 
 static void tick_handler(struct tm *tick_time, TimeUnits units_changed) {
     update_time();
+}
+
+void main_settings_callback() {
+    text_layer_set_text_color(s_day_of_week_layer, settings.text_color);
+    text_layer_set_text_color(s_name_of_month_layer, settings.text_color);
+    text_layer_set_text_color(s_time_layer, settings.text_color);
+    text_layer_set_text_color(s_am_pm_layer, settings.text_color);
+    text_layer_set_text_color(s_date_layer, settings.text_color);
+
+    if (settings.show_seconds) {
+        text_layer_set_text_color(s_seconds_layer, settings.text_color);
+        tick_timer_service_subscribe(SECOND_UNIT, tick_handler);
+        s_center_main_time = false;
+    } else {
+        text_layer_set_text(s_seconds_layer, "");
+        tick_timer_service_subscribe(MINUTE_UNIT, tick_handler);
+        // We can center the time as long as we don't have to show AM/PM
+        // TODO This isn't working because it doesn't move the layer. I might need to rethink this,
+        //      plus I can make the font bigger when it's centered.
+        s_center_main_time = clock_is_24h_style();
+    }
 }
 
 static void main_window_load(Window *window) {
@@ -91,7 +114,8 @@ static void main_window_load(Window *window) {
     layer_add_child(window_layer, text_layer_get_layer(s_name_of_month_layer));
 
     // Create the TextLayer for time
-    s_time_layer = text_layer_create(GRect(0, bounds.size.h/2 - 42/2, 153, 42));
+    s_center_main_time = clock_is_24h_style() && settings.show_seconds == false;
+    s_time_layer = text_layer_create(GRect(s_center_main_time ? 28 : 9, bounds.size.h/2 - 42/2, 144, 42));
     text_layer_set_background_color(s_time_layer, GColorClear);
     text_layer_set_text_color(s_time_layer, settings.text_color);
     text_layer_set_font(s_time_layer, font_time);
@@ -129,7 +153,7 @@ static void init () {
     update_time();
 
     // Register with the TickTimerService
-    tick_timer_service_subscribe(SECOND_UNIT, tick_handler);
+    tick_timer_service_subscribe(settings.show_seconds ? SECOND_UNIT : MINUTE_UNIT, tick_handler);
 }
 
 static void deinit() {

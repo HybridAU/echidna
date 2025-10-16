@@ -52,6 +52,10 @@ static void battery_update_proc(Layer *layer, GContext *ctx) {
     text_layer_set_text(s_battery_percentage_layer, percentage_buffer);
 }
 
+void battery_settings_callback() {
+    text_layer_set_text_color(s_battery_percentage_layer, settings.text_color);
+}
+
 void battery_init() {
     // Create battery meter Layer
     s_battery_layer = layer_create(GRect(145, 0, 60, 27));

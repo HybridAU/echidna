@@ -1,5 +1,7 @@
 #include <pebble.h>
 
+#include <battery.h>
+#include <main.h>
 #include <settings.h>
 
 ClaySettings settings;
@@ -33,6 +35,8 @@ void settings_inbox_received_handler(DictionaryIterator *iter, void *context) {
     }
 
     save_settings();
+    main_settings_callback();
+    battery_settings_callback();
 }
 
 void settings_init(void) {

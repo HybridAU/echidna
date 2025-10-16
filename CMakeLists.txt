@@ -5,15 +5,16 @@ set(CMAKE_C_STANDARD 11)
 
 include_directories("~/.pebble-sdk/SDKs/4.5/sdk-core/pebble/emery/include" src)
 add_executable(target
-    src/main.c
     src/battery.c
     src/battery.h
-    src/window.c
-    src/window.h
-    src/fonts.c
-    src/fonts.h
     src/bluetooth.c
     src/bluetooth.h
+    src/fonts.c
+    src/fonts.h
+    src/main.c
+    src/main.h
     src/settings.c
     src/settings.h
+    src/window.c
+    src/window.h
 )
