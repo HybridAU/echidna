@@ -30,6 +30,12 @@
     "resources": {
       "media": [
         {
+          "name": "DSEG_SEVEN_BOLD_52",
+          "characterRegex": "[~:0-9]",
+          "type": "font",
+          "file": "fonts/DSEG7ClassicMini-Bold.ttf"
+        },
+        {
           "name": "DSEG_SEVEN_BOLD_42",
           "characterRegex": "[~:0-9]",
           "type": "font",

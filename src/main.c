@@ -16,8 +16,6 @@ static TextLayer *s_am_pm_layer;
 static TextLayer *s_seconds_layer;
 static TextLayer *s_date_layer;
 
-static bool s_center_main_time;
-
 void replace_letter_s(char *str) {
     // I'm not a fan of the way the letter "S" renders in the DSEG 14 font,
     // so I'll switch it out to the number five.
@@ -71,27 +69,6 @@ static void tick_handler(struct tm *tick_time, TimeUnits units_changed) {
     update_time();
 }
 
-void main_settings_callback() {
-    text_layer_set_text_color(s_day_of_week_layer, settings.text_color);
-    text_layer_set_text_color(s_name_of_month_layer, settings.text_color);
-    text_layer_set_text_color(s_time_layer, settings.text_color);
-    text_layer_set_text_color(s_am_pm_layer, settings.text_color);
-    text_layer_set_text_color(s_date_layer, settings.text_color);
-
-    if (settings.show_seconds) {
-        text_layer_set_text_color(s_seconds_layer, settings.text_color);
-        tick_timer_service_subscribe(SECOND_UNIT, tick_handler);
-        s_center_main_time = false;
-    } else {
-        text_layer_set_text(s_seconds_layer, "");
-        tick_timer_service_subscribe(MINUTE_UNIT, tick_handler);
-        // We can center the time as long as we don't have to show AM/PM
-        // TODO This isn't working because it doesn't move the layer. I might need to rethink this,
-        //      plus I can make the font bigger when it's centered.
-        s_center_main_time = clock_is_24h_style();
-    }
-}
-
 static void main_window_load(Window *window) {
     // Get information about the Window
     Layer *window_layer = window_get_root_layer(window);
@@ -113,13 +90,19 @@ static void main_window_load(Window *window) {
     text_layer_set_text_alignment(s_name_of_month_layer, GTextAlignmentRight);
     layer_add_child(window_layer, text_layer_get_layer(s_name_of_month_layer));
 
+    // If we are not showing seconds, or the AM/PM indicator, the time_layer can be larger
+    const bool larger_time_layer = clock_is_24h_style() && settings.show_seconds == false;
+
     // Create the TextLayer for time
-    s_center_main_time = clock_is_24h_style() && settings.show_seconds == false;
-    s_time_layer = text_layer_create(GRect(s_center_main_time ? 28 : 9, bounds.size.h/2 - 42/2, 144, 42));
+    s_time_layer = text_layer_create(
+        larger_time_layer
+            ? GRect(0, bounds.size.h/2 - 52/2, bounds.size.w, 52)
+            : GRect(9, bounds.size.h/2 - 42/2, 144, 42)
+    );
     text_layer_set_background_color(s_time_layer, GColorClear);
     text_layer_set_text_color(s_time_layer, settings.text_color);
-    text_layer_set_font(s_time_layer, font_time);
-    text_layer_set_text_alignment(s_time_layer, GTextAlignmentRight);
+    text_layer_set_font(s_time_layer, larger_time_layer ? font_time_large : font_time_small);
+    text_layer_set_text_alignment(s_time_layer, GTextAlignmentCenter);
     layer_add_child(window_layer, text_layer_get_layer(s_time_layer));
 
     // Create the TextLayer for AM/PM
@@ -151,18 +134,35 @@ static void init () {
     main_window_load(main_window);
     // Show the Window on the watch with animated=true
     update_time();
-
     // Register with the TickTimerService
     tick_timer_service_subscribe(settings.show_seconds ? SECOND_UNIT : MINUTE_UNIT, tick_handler);
 }
 
-static void deinit() {
+static void destroy_all_layers() {
     text_layer_destroy(s_day_of_week_layer);
     text_layer_destroy(s_name_of_month_layer);
     text_layer_destroy(s_time_layer);
     text_layer_destroy(s_am_pm_layer);
     text_layer_destroy(s_seconds_layer);
     text_layer_destroy(s_date_layer);
+}
+
+void main_settings_callback() {
+    // Destroying and re-creating all the layers is pretty drastic, but it makes the logic easier
+    // and I don't expect the setting to change that often.
+    destroy_all_layers();
+    main_window_load(main_window);
+    update_time();
+
+    if (settings.show_seconds) {
+        tick_timer_service_subscribe(SECOND_UNIT, tick_handler);
+    } else {
+        tick_timer_service_subscribe(MINUTE_UNIT, tick_handler);
+    }
+}
+
+static void deinit() {
+    destroy_all_layers();
 }
 
 int main(void) {

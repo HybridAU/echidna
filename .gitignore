@@ -7,3 +7,6 @@ node_modules/
 
 # Intellij Junk
 .idea
+
+# Local tool for managing git stuff
+git-manage.sh
