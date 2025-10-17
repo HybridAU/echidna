@@ -6,6 +6,7 @@
 typedef struct ClaySettings {
     GColor text_color;
     bool show_seconds;
+    bool vibrate_on_bluetooth_disconnect;
 } __attribute__((__packed__)) ClaySettings;
 
 extern ClaySettings settings;

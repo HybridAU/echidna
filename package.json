@@ -25,7 +25,8 @@
     },
     "messageKeys": [
       "text_color",
-      "show_seconds"
+      "show_seconds",
+      "vibrate_on_bluetooth_disconnect"
     ],
     "resources": {
       "media": [

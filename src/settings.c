@@ -9,6 +9,7 @@ ClaySettings settings;
 static void load_default_settings() {
     settings.text_color = GColorBlack;
     settings.show_seconds = true;
+    settings.vibrate_on_bluetooth_disconnect = true;
 }
 
 // Read settings from persistent storage
@@ -32,6 +33,11 @@ void settings_inbox_received_handler(DictionaryIterator *iter, void *context) {
     Tuple *show_seconds_t = dict_find(iter, MESSAGE_KEY_show_seconds);
     if (show_seconds_t) {
         settings.show_seconds = show_seconds_t->value->int32 == 1;
+    }
+
+    Tuple *vibrate_on_bluetooth_disconnect_t = dict_find(iter, MESSAGE_KEY_vibrate_on_bluetooth_disconnect);
+    if (vibrate_on_bluetooth_disconnect_t) {
+        settings.vibrate_on_bluetooth_disconnect = vibrate_on_bluetooth_disconnect_t->value->int32 == 1;
     }
 
     save_settings();

@@ -35,6 +35,12 @@ module.exports = [
                 "label": "Show Seconds",
                 "defaultValue": true
             },
+            {
+                "type": "toggle",
+                "messageKey": "vibrate_on_bluetooth_disconnect",
+                "label": "Vibrate on bluetooth disconnect",
+                "defaultValue": true
+            },
         ]
     },
     {

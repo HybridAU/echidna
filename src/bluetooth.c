@@ -2,6 +2,7 @@
 
 #include <pebble.h>
 
+#include <settings.h>
 #include <window.h>
 
 
@@ -11,7 +12,7 @@ static GBitmap *s_bt_icon_bitmap;
 static void bluetooth_callback(bool connected) {
     layer_set_hidden(bitmap_layer_get_layer(s_bt_icon_layer), connected);
 
-    if (!connected) {
+    if (!connected && settings.vibrate_on_bluetooth_disconnect) {
         vibes_double_pulse();
     }
 }
