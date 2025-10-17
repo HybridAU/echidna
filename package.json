@@ -60,9 +60,14 @@
           "type": "png"
         },
         {
-          "type": "bitmap",
-          "name": "IMAGE_BT_ICON",
-          "file": "images/bt-icon.png"
+          "type": "png",
+          "name": "IMAGE_BLUETOOTH_CONNECTED_ICON",
+          "file": "images/bluetooth-connected.png"
+        },
+        {
+          "type": "png",
+          "name": "IMAGE_BLUETOOTH_DISCONNECTED_ICON",
+          "file": "images/bluetooth-disconnected.png"
         }
       ]
     }

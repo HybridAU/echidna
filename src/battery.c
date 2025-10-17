@@ -58,7 +58,7 @@ void battery_settings_callback() {
 
 void battery_init() {
     // Create battery meter Layer
-    s_battery_layer = layer_create(GRect(145, 0, 60, 27));
+    s_battery_layer = layer_create(GRect(140, 0, 60, 27));
     layer_set_update_proc(s_battery_layer, battery_update_proc);
     // Add to Window
     layer_add_child(window_get_root_layer(main_window), s_battery_layer);
