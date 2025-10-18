@@ -4,6 +4,8 @@
 #include <settings.h>
 #include <window.h>
 
+#include "fonts.h"
+
 static int s_battery_level;
 static Layer *s_battery_layer;
 static TextLayer *s_battery_percentage_layer;
@@ -48,7 +50,7 @@ static void battery_update_proc(Layer *layer, GContext *ctx) {
     }
     graphics_fill_rect(ctx, GRect(40, 25-height, 10, height), 0, GCornerNone);
     static char percentage_buffer[20];
-    snprintf(percentage_buffer, sizeof(percentage_buffer),  "%d%%", s_battery_level);
+    snprintf(percentage_buffer, sizeof(percentage_buffer),  "%d", s_battery_level);
     text_layer_set_text(s_battery_percentage_layer, percentage_buffer);
 }
 
@@ -58,15 +60,15 @@ void battery_settings_callback() {
 
 void battery_init() {
     // Create battery meter Layer
-    s_battery_layer = layer_create(GRect(140, 0, 60, 27));
+    s_battery_layer = layer_create(GRect(140, 5, 65, 30));
     layer_set_update_proc(s_battery_layer, battery_update_proc);
     // Add to Window
     layer_add_child(window_get_root_layer(main_window), s_battery_layer);
     // Add battery percentage as text
-    s_battery_percentage_layer = text_layer_create(GRect(0, 2, 35, 27));
+    s_battery_percentage_layer = text_layer_create(GRect(0, 4, 35, 30));
     text_layer_set_background_color(s_battery_percentage_layer, GColorClear);
     text_layer_set_text_color(s_battery_percentage_layer, settings.text_color);
-    text_layer_set_font(s_battery_percentage_layer, fonts_get_system_font(FONT_KEY_GOTHIC_18));
+    text_layer_set_font(s_battery_percentage_layer, font_seconds);
     text_layer_set_text_alignment(s_battery_percentage_layer, GTextAlignmentRight);
     layer_add_child(s_battery_layer, text_layer_get_layer(s_battery_percentage_layer));
 

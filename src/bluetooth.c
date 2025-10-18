@@ -46,7 +46,7 @@ void bluetooth_init() {
     s_bluetooth_connected_icon_bitmap = gbitmap_create_with_resource(RESOURCE_ID_IMAGE_BLUETOOTH_CONNECTED_ICON);
     s_bluetooth_disconnected_icon_bitmap = gbitmap_create_with_resource(RESOURCE_ID_IMAGE_BLUETOOTH_DISCONNECTED_ICON);
 
-    s_bt_icon_layer = layer_create(GRect(100, 0, 30, 30));
+    s_bt_icon_layer = layer_create(GRect(100, 5, 30, 30));
     layer_set_update_proc(s_bt_icon_layer, layer_update_proc);
     layer_add_child(window_get_root_layer(main_window), s_bt_icon_layer);
 
