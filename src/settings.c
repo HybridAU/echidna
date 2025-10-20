@@ -7,8 +7,11 @@
 ClaySettings settings;
 
 static void load_default_settings() {
+    settings.background_color = GColorWhite;
     settings.text_color = GColorBlack;
+    settings.shadow_color = GColorLightGray;
     settings.show_seconds = true;
+    settings.show_digit_shadows = true;
     settings.vibrate_on_bluetooth_disconnect = true;
 }
 
@@ -25,14 +28,29 @@ static void save_settings() {
 }
 
 void settings_inbox_received_handler(DictionaryIterator *iter, void *context) {
+    Tuple *background_color_t = dict_find(iter, MESSAGE_KEY_background_color);
+    if (background_color_t) {
+        settings.background_color = GColorFromHEX(background_color_t->value->int32);
+    }
+
     Tuple *text_color_t = dict_find(iter, MESSAGE_KEY_text_color);
     if (text_color_t) {
         settings.text_color = GColorFromHEX(text_color_t->value->int32);
     }
 
+    Tuple *shadow_color_t = dict_find(iter, MESSAGE_KEY_shadow_color);
+    if (shadow_color_t) {
+        settings.shadow_color = GColorFromHEX(text_color_t->value->int32);
+    }
+
     Tuple *show_seconds_t = dict_find(iter, MESSAGE_KEY_show_seconds);
     if (show_seconds_t) {
         settings.show_seconds = show_seconds_t->value->int32 == 1;
+    }
+
+    Tuple *show_digit_shadows_t = dict_find(iter, MESSAGE_KEY_show_digit_shadows);
+    if (show_digit_shadows_t) {
+        settings.show_digit_shadows = show_digit_shadows_t->value->int32 == 1;
     }
 
     Tuple *vibrate_on_bluetooth_disconnect_t = dict_find(iter, MESSAGE_KEY_vibrate_on_bluetooth_disconnect);

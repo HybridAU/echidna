@@ -24,8 +24,11 @@
       "watchface": true
     },
     "messageKeys": [
+      "background_color",
       "text_color",
+      "shadow_color",
       "show_seconds",
+      "show_digit_shadows",
       "vibrate_on_bluetooth_disconnect"
     ],
     "resources": {

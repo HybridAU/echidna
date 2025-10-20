@@ -15,6 +15,7 @@ static TextLayer *s_time_layer;
 static TextLayer *s_am_pm_layer;
 static TextLayer *s_seconds_layer;
 static TextLayer *s_date_layer;
+static Layer *s_background_layer;
 
 void replace_letter_s(char *str) {
     // I'm not a fan of the way the letter "S" renders in the DSEG 14 font,
@@ -69,10 +70,21 @@ static void tick_handler(struct tm *tick_time, TimeUnits units_changed) {
     update_time();
 }
 
+static void background_layer_update_proc(Layer *layer, GContext *ctx) {
+    GRect bounds = layer_get_bounds(layer);
+    graphics_context_set_fill_color(ctx, settings.background_color);
+    graphics_fill_rect(ctx, bounds, 0, GCornerNone);
+}
+
 static void main_window_load(Window *window) {
     // Get information about the Window
     Layer *window_layer = window_get_root_layer(window);
     GRect bounds = layer_get_bounds(window_layer);
+
+    // Add a background layer
+    s_background_layer = layer_create(bounds);
+    layer_set_update_proc(s_background_layer, background_layer_update_proc);
+    layer_add_child(window_layer, s_background_layer);
 
     // Create the TextLayer for day of the week
     s_day_of_week_layer = text_layer_create(GRect(15, 50, 50, 20));
@@ -139,6 +151,7 @@ static void init () {
 }
 
 static void destroy_all_layers() {
+    layer_destroy(s_background_layer);
     text_layer_destroy(s_day_of_week_layer);
     text_layer_destroy(s_name_of_month_layer);
     text_layer_destroy(s_time_layer);

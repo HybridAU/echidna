@@ -5,7 +5,7 @@ module.exports = [
     },
     {
         "type": "text",
-        "defaultValue": "Here is some introductory text."
+        "defaultValue": "Here is some introductory text."  // TODO
     },
     {
         "type": "section",
@@ -18,7 +18,28 @@ module.exports = [
                 "type": "color",
                 "messageKey": "text_color",
                 "defaultValue": "0x000000",
-                "label": "Text Color"
+                "label": "Text Color",
+                "sunlight": false
+            },
+            {
+                "type": "color",
+                "messageKey": "background_color",
+                "defaultValue": "0xFFFFFF",
+                "label": "Background Color",
+                "sunlight": false
+            },
+            {
+                "type": "toggle",
+                "messageKey": "show_digit_shadows",
+                "label": "Show digit shadows",
+                "defaultValue": true
+            },
+            {
+                "type": "color",
+                "messageKey": "shadow_color",
+                "defaultValue": "0xAAAAAA",
+                "label": "Background Color",
+                "sunlight": false
             },
         ]
     },
