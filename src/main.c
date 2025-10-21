@@ -25,11 +25,9 @@ static Layer *s_background_layer;
 void replace_letter_s(char *str) {
     // I'm not a fan of the way the letter "S" renders in the DSEG 14 font,
     // so I'll switch it out to the number five.
-    char letter_s = 'S';
-    char number_5 = '5';
     for (int i = 0; str[i] != '\0'; i++) {
-        if (str[i] == letter_s) {
-            str[i] = number_5;
+        if (str[i] == 'S') {
+            str[i] = '5';
         }
     }
 }
@@ -52,8 +50,11 @@ static void update_time() {
 
     // Time
     static char time_buffer[10];
-    // TODO replace leading zero with "!"
     strftime(time_buffer, sizeof(time_buffer), clock_is_24h_style() ? "%H:%M" : "%I:%M", tick_time);
+    // If the clock is in 12-hour format, and there is a leading zero, replace it with '!' (All-off character)
+    if (!clock_is_24h_style() && time_buffer[0] == '0') {
+        time_buffer[0] = '!';
+    }
     text_layer_set_text(s_time_layer, time_buffer);
 
     // AM/PM indicator
