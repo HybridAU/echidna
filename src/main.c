@@ -15,6 +15,11 @@ static TextLayer *s_time_layer;
 static TextLayer *s_am_pm_layer;
 static TextLayer *s_seconds_layer;
 static TextLayer *s_date_layer;
+static TextLayer *s_day_of_week_shadow_layer;
+static TextLayer *s_name_of_month_shadow_layer;
+static TextLayer *s_time_shadow_layer;
+static TextLayer *s_am_pm_shadow_layer;
+static TextLayer *s_seconds_shadow_layer;
 static Layer *s_background_layer;
 
 void replace_letter_s(char *str) {
@@ -47,7 +52,8 @@ static void update_time() {
 
     // Time
     static char time_buffer[10];
-    strftime(time_buffer, sizeof(time_buffer), clock_is_24h_style() ? "%H:%M" : "%l:%M", tick_time);
+    // TODO replace leading zero with "!"
+    strftime(time_buffer, sizeof(time_buffer), clock_is_24h_style() ? "%H:%M" : "%I:%M", tick_time);
     text_layer_set_text(s_time_layer, time_buffer);
 
     // AM/PM indicator
@@ -85,6 +91,62 @@ static void main_window_load(Window *window) {
     s_background_layer = layer_create(bounds);
     layer_set_update_proc(s_background_layer, background_layer_update_proc);
     layer_add_child(window_layer, s_background_layer);
+
+    if (settings.show_digit_shadows) {
+        // Create the TextLayer for day of the week
+        s_day_of_week_shadow_layer = text_layer_create(GRect(15, 50, 50, 20));
+        text_layer_set_background_color(s_day_of_week_shadow_layer, GColorClear);
+        text_layer_set_text_color(s_day_of_week_shadow_layer, settings.shadow_color);
+        text_layer_set_font(s_day_of_week_shadow_layer, font_small);
+        text_layer_set_text_alignment(s_day_of_week_shadow_layer, GTextAlignmentLeft);
+        layer_add_child(window_layer, text_layer_get_layer(s_day_of_week_shadow_layer));
+        text_layer_set_text(s_day_of_week_shadow_layer, "~~~");
+
+        // Create the TextLayer month
+        s_name_of_month_shadow_layer = text_layer_create(GRect(135, 50, 50, 20));
+        text_layer_set_background_color(s_name_of_month_shadow_layer, GColorClear);
+        text_layer_set_text_color(s_name_of_month_shadow_layer, settings.shadow_color);
+        text_layer_set_font(s_name_of_month_shadow_layer, font_small);
+        text_layer_set_text_alignment(s_name_of_month_shadow_layer, GTextAlignmentRight);
+        layer_add_child(window_layer, text_layer_get_layer(s_name_of_month_shadow_layer));
+        text_layer_set_text(s_name_of_month_shadow_layer, "~~~");
+
+        // If we are not showing seconds, or the AM/PM indicator, the time_layer can be larger
+        const bool larger_time_layer = clock_is_24h_style() && settings.show_seconds == false;
+
+        // Create the TextLayer for time
+        s_time_shadow_layer = text_layer_create(
+            larger_time_layer
+                ? GRect(0, bounds.size.h/2 - 52/2, bounds.size.w, 52)
+                : GRect(9, bounds.size.h/2 - 42/2, 144, 42)
+        );
+        text_layer_set_background_color(s_time_shadow_layer, GColorClear);
+        text_layer_set_text_color(s_time_shadow_layer, settings.shadow_color);
+        text_layer_set_font(s_time_shadow_layer, larger_time_layer ? font_time_large : font_time_small);
+        text_layer_set_text_alignment(s_time_shadow_layer, GTextAlignmentCenter);
+        layer_add_child(window_layer, text_layer_get_layer(s_time_shadow_layer));
+        text_layer_set_text(s_time_shadow_layer, "88:88");
+
+        if (!larger_time_layer) {
+            // Create the TextLayer for AM/PM
+            s_am_pm_shadow_layer = text_layer_create(GRect(153, 93, 47, 20));
+            text_layer_set_background_color(s_am_pm_shadow_layer, GColorClear);
+            text_layer_set_text_color(s_am_pm_shadow_layer, settings.shadow_color);
+            text_layer_set_font(s_am_pm_shadow_layer, font_small);
+            text_layer_set_text_alignment(s_am_pm_shadow_layer, GTextAlignmentLeft);
+            layer_add_child(window_layer, text_layer_get_layer(s_am_pm_shadow_layer));
+            text_layer_set_text(s_am_pm_shadow_layer, " ~~");
+
+            // Create the TextLayer for seconds
+            s_seconds_shadow_layer = text_layer_create(GRect(153, 116, 47, 20));
+            text_layer_set_background_color(s_seconds_shadow_layer, GColorClear);
+            text_layer_set_text_color(s_seconds_shadow_layer, settings.shadow_color);
+            text_layer_set_font(s_seconds_shadow_layer, font_seconds);
+            text_layer_set_text_alignment(s_seconds_shadow_layer, GTextAlignmentLeft);
+            layer_add_child(window_layer, text_layer_get_layer(s_seconds_shadow_layer));
+            text_layer_set_text(s_seconds_shadow_layer, ":88");
+        }
+    }
 
     // Create the TextLayer for day of the week
     s_day_of_week_layer = text_layer_create(GRect(15, 50, 50, 20));
@@ -152,6 +214,11 @@ static void init () {
 
 static void destroy_all_layers() {
     layer_destroy(s_background_layer);
+    text_layer_destroy(s_day_of_week_shadow_layer);
+    text_layer_destroy(s_name_of_month_shadow_layer);
+    text_layer_destroy(s_time_shadow_layer);
+    text_layer_destroy(s_am_pm_shadow_layer);
+    text_layer_destroy(s_seconds_shadow_layer);
     text_layer_destroy(s_day_of_week_layer);
     text_layer_destroy(s_name_of_month_layer);
     text_layer_destroy(s_time_layer);

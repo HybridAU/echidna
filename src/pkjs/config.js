@@ -16,16 +16,16 @@ module.exports = [
             },
             {
                 "type": "color",
-                "messageKey": "text_color",
-                "defaultValue": "0x000000",
-                "label": "Text Color",
+                "messageKey": "background_color",
+                "defaultValue": "0xFFFFFF",
+                "label": "Background Color",
                 "sunlight": false
             },
             {
                 "type": "color",
-                "messageKey": "background_color",
-                "defaultValue": "0xFFFFFF",
-                "label": "Background Color",
+                "messageKey": "text_color",
+                "defaultValue": "0x000000",
+                "label": "Text Color",
                 "sunlight": false
             },
             {
@@ -38,7 +38,7 @@ module.exports = [
                 "type": "color",
                 "messageKey": "shadow_color",
                 "defaultValue": "0xAAAAAA",
-                "label": "Background Color",
+                "label": "Shadow Color",
                 "sunlight": false
             },
         ]

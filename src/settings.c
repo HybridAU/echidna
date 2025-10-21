@@ -40,7 +40,7 @@ void settings_inbox_received_handler(DictionaryIterator *iter, void *context) {
 
     Tuple *shadow_color_t = dict_find(iter, MESSAGE_KEY_shadow_color);
     if (shadow_color_t) {
-        settings.shadow_color = GColorFromHEX(text_color_t->value->int32);
+        settings.shadow_color = GColorFromHEX(shadow_color_t->value->int32);
     }
 
     Tuple *show_seconds_t = dict_find(iter, MESSAGE_KEY_show_seconds);
