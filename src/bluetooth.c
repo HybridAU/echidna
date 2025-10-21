@@ -57,4 +57,9 @@ void bluetooth_deinit() {
     gbitmap_destroy(s_bluetooth_connected_icon_bitmap);
     gbitmap_destroy(s_bluetooth_disconnected_icon_bitmap);
     layer_destroy(s_bt_icon_layer);
-};
+}
+
+void bluetooth_settings_callback() {
+    bluetooth_deinit();
+    bluetooth_init();
+}

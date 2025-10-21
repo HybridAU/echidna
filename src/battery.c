@@ -1,3 +1,5 @@
+#include "battery.h"
+
 #include <stdio.h>
 #include <pebble.h>
 
@@ -24,11 +26,11 @@ static void battery_update_proc(Layer *layer, GContext *ctx) {
     // graphics_fill_rect(ctx, bounds, 0, GCornerNone);
 
     // Draw the terminal
-    graphics_context_set_fill_color(ctx, GColorBlack);
+    graphics_context_set_fill_color(ctx, settings.text_color);
     graphics_fill_rect(ctx, GRect(43, 5, 4, 2), 0, GCornerNone);
 
     // Draw battery outline
-    graphics_context_set_stroke_color(ctx, GColorBlack);
+    graphics_context_set_stroke_color(ctx, settings.text_color);
     graphics_draw_rect(ctx, GRect(40, 7, 10, 18));
 
     // Draw the battery charge level
@@ -55,7 +57,8 @@ static void battery_update_proc(Layer *layer, GContext *ctx) {
 }
 
 void battery_settings_callback() {
-    text_layer_set_text_color(s_battery_percentage_layer, settings.text_color);
+    battery_deinit();
+    battery_init();
 }
 
 void battery_init() {

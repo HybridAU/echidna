@@ -204,7 +204,7 @@ static void main_window_load(Window *window) {
     layer_add_child(window_layer, text_layer_get_layer(s_date_layer));
 }
 
-static void init () {
+static void main_init() {
     main_window_load(main_window);
     // Show the Window on the watch with animated=true
     update_time();
@@ -213,7 +213,7 @@ static void init () {
 }
 
 static void destroy_all_layers() {
-    layer_destroy(s_background_layer);
+    // Except background layer,
     text_layer_destroy(s_day_of_week_shadow_layer);
     text_layer_destroy(s_name_of_month_shadow_layer);
     text_layer_destroy(s_time_shadow_layer);
@@ -242,6 +242,7 @@ void main_settings_callback() {
 }
 
 static void deinit() {
+    layer_destroy(s_background_layer);
     destroy_all_layers();
 }
 
@@ -249,9 +250,9 @@ int main(void) {
     window_init();
     fonts_init();
     settings_init();
+    main_init();
     battery_init();
     bluetooth_init();
-    init();
     app_event_loop();
     window_deinit();
     fonts_deinit();

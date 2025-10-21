@@ -1,6 +1,7 @@
 #include <pebble.h>
 
 #include <battery.h>
+#include <bluetooth.h>
 #include <main.h>
 #include <settings.h>
 
@@ -61,6 +62,7 @@ void settings_inbox_received_handler(DictionaryIterator *iter, void *context) {
     save_settings();
     main_settings_callback();
     battery_settings_callback();
+    bluetooth_settings_callback();
 }
 
 void settings_init(void) {
