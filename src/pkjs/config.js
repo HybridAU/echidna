@@ -17,14 +17,14 @@ module.exports = [
             {
                 "type": "color",
                 "messageKey": "background_color",
-                "defaultValue": "0xFFFFFF",
+                "defaultValue": "0x000000",
                 "label": "Background Color",
                 "sunlight": false
             },
             {
                 "type": "color",
                 "messageKey": "text_color",
-                "defaultValue": "0x000000",
+                "defaultValue": "0xAAFFFF",
                 "label": "Text Color",
                 "sunlight": false
             },
@@ -37,7 +37,7 @@ module.exports = [
             {
                 "type": "color",
                 "messageKey": "shadow_color",
-                "defaultValue": "0xAAAAAA",
+                "defaultValue": "0x000055",
                 "label": "Shadow Color",
                 "sunlight": false
             },

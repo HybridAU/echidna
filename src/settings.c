@@ -8,9 +8,9 @@
 ClaySettings settings;
 
 static void load_default_settings() {
-    settings.background_color = GColorWhite;
-    settings.text_color = GColorBlack;
-    settings.shadow_color = GColorLightGray;
+    settings.background_color = GColorBlack;
+    settings.text_color = GColorCeleste;
+    settings.shadow_color = GColorOxfordBlue;
     settings.show_seconds = true;
     settings.show_digit_shadows = true;
     settings.vibrate_on_bluetooth_disconnect = true;
