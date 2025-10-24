@@ -22,16 +22,6 @@ static TextLayer *s_am_pm_shadow_layer;
 static TextLayer *s_seconds_shadow_layer;
 static Layer *s_background_layer;
 
-void replace_letter_s(char *str) {
-    // I'm not a fan of the way the letter "S" renders in the DSEG 14 font,
-    // so I'll switch it out to the number five.
-    for (int i = 0; str[i] != '\0'; i++) {
-        if (str[i] == 'S') {
-            str[i] = '5';
-        }
-    }
-}
-
 static void update_time() {
     time_t temp = time(NULL);
     struct tm *tick_time = localtime(&temp);
@@ -39,13 +29,11 @@ static void update_time() {
     // Day of week
     static char day_of_week_buffer[10];
     strftime(day_of_week_buffer, sizeof(day_of_week_buffer), "%a", tick_time);
-    replace_letter_s(day_of_week_buffer);
     text_layer_set_text(s_day_of_week_layer, day_of_week_buffer);
 
     // Name of month
     static char name_of_month_buffer[10];
     strftime(name_of_month_buffer, sizeof(name_of_month_buffer), "%b", tick_time);
-    replace_letter_s(name_of_month_buffer);
     text_layer_set_text(s_name_of_month_layer, name_of_month_buffer);
 
     // Time

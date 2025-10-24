@@ -37,24 +37,24 @@
           "name": "DSEG_SEVEN_BOLD_52",
           "characterRegex": "[!~:0-9]",
           "type": "font",
-          "file": "fonts/DSEG7ClassicMini-Bold.ttf"
+          "file": "fonts/DSEG7ClassicMini-Bold-edit.ttf"
         },
         {
           "name": "DSEG_SEVEN_BOLD_42",
           "characterRegex": "[!~:0-9]",
           "type": "font",
-          "file": "fonts/DSEG7ClassicMini-Bold.ttf"
+          "file": "fonts/DSEG7ClassicMini-Bold-edit.ttf"
         },
         {
           "name": "DSEG_SEVEN_BOLD_20",
           "characterRegex": "[!~:0-9]",
           "type": "font",
-          "file": "fonts/DSEG7ClassicMini-Bold.ttf"
+          "file": "fonts/DSEG7ClassicMini-Bold-edit.ttf"
         },
         {
           "name": "DSEG_FOURTEEN_20",
           "type": "font",
-          "file": "fonts/DSEG14ClassicMini-Regular.ttf"
+          "file": "fonts/DSEG14ClassicMini-Regular-edit.ttf"
         },
         {
           "file": "images/logo.png",
