@@ -17,4 +17,6 @@ add_executable(target
     src/settings.h
     src/window.c
     src/window.h
+    src/decorations.c
+    src/decorations.h
 )

@@ -2,6 +2,7 @@
 
 #include <battery.h>
 #include <bluetooth.h>
+#include <decorations.h>
 #include <main.h>
 #include <settings.h>
 
@@ -60,6 +61,7 @@ void settings_inbox_received_handler(DictionaryIterator *iter, void *context) {
     }
 
     save_settings();
+    decorations_settings_callback();
     main_settings_callback();
     battery_settings_callback();
     bluetooth_settings_callback();

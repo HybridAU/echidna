@@ -4,6 +4,7 @@
 
 #include <battery.h>
 #include <bluetooth.h>
+#include <decorations.h>
 #include <fonts.h>
 #include <settings.h>
 #include <window.h>
@@ -20,7 +21,6 @@ static TextLayer *s_name_of_month_shadow_layer;
 static TextLayer *s_time_shadow_layer;
 static TextLayer *s_am_pm_shadow_layer;
 static TextLayer *s_seconds_shadow_layer;
-static Layer *s_background_layer;
 
 static void update_time() {
     time_t temp = time(NULL);
@@ -65,21 +65,10 @@ static void tick_handler(struct tm *tick_time, TimeUnits units_changed) {
     update_time();
 }
 
-static void background_layer_update_proc(Layer *layer, GContext *ctx) {
-    GRect bounds = layer_get_bounds(layer);
-    graphics_context_set_fill_color(ctx, settings.background_color);
-    graphics_fill_rect(ctx, bounds, 0, GCornerNone);
-}
-
 static void main_window_load(Window *window) {
     // Get information about the Window
     Layer *window_layer = window_get_root_layer(window);
     GRect bounds = layer_get_bounds(window_layer);
-
-    // Add a background layer
-    s_background_layer = layer_create(bounds);
-    layer_set_update_proc(s_background_layer, background_layer_update_proc);
-    layer_add_child(window_layer, s_background_layer);
 
     if (settings.show_digit_shadows) {
         // Create the TextLayer for day of the week
@@ -231,7 +220,6 @@ void main_settings_callback() {
 }
 
 static void deinit() {
-    layer_destroy(s_background_layer);
     destroy_all_layers();
 }
 
@@ -239,11 +227,13 @@ int main(void) {
     window_init();
     fonts_init();
     settings_init();
+    decorations_init();
     main_init();
     battery_init();
     bluetooth_init();
     app_event_loop();
     window_deinit();
+    decorations_deinit();
     fonts_deinit();
     settings_deinit();
     battery_deinit();
