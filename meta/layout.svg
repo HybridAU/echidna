@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="200"
+   height="228"
+   viewBox="0 0 52.916665 60.325"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.2 (ebf0e940d0, 2025-05-08)"
+   sodipodi:docname="layout.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="2.920347"
+     inkscape:cx="102.21388"
+     inkscape:cy="132.00486"
+     inkscape:window-width="1279"
+     inkscape:window-height="1368"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <g
+       id="g1">
+      <rect
+         style="fill:#aa0000;stroke-width:0.408193"
+         id="rect1"
+         width="52.916668"
+         height="10.583333"
+         x="0"
+         y="0" />
+      <text
+         xml:space="preserve"
+         style="font-size:3.175px;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#ffffff;stroke-width:0.264583"
+         x="20.838585"
+         y="6.4822917"
+         id="text1"><tspan
+           sodipodi:role="line"
+           id="tspan1"
+           style="fill:#ffffff;stroke-width:0.264583"
+           x="20.838585"
+           y="6.4822917">Header</tspan></text>
+    </g>
+    <rect
+       style="fill:#ffcc00;stroke-width:0.434956"
+       id="rect5"
+       width="52.916668"
+       height="49.741665"
+       x="0"
+       y="10.583333" />
+    <g
+       id="g2"
+       transform="translate(0,15.875)">
+      <rect
+         style="fill:#0000ff;stroke-width:0.488975"
+         id="rect2"
+         width="52.916668"
+         height="7.9375"
+         x="-8.8817842e-16"
+         y="0" />
+      <text
+         xml:space="preserve"
+         style="font-size:3.175px;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#ffffff;stroke-width:0.264583"
+         x="14.964831"
+         y="4.7942505"
+         id="text2"><tspan
+           sodipodi:role="line"
+           id="tspan2"
+           style="fill:#ffffff;stroke-width:0.264583"
+           x="14.964831"
+           y="4.7942505">Day and Month</tspan></text>
+    </g>
+    <g
+       id="g6"
+       transform="translate(0,-0.00580546)">
+      <rect
+         style="fill:#0000ff;stroke-width:0.488975"
+         id="rect2-5"
+         width="52.916668"
+         height="7.9375"
+         x="-8.8817842e-16"
+         y="47.101639" />
+      <text
+         xml:space="preserve"
+         style="font-size:3.175px;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#ffffff;stroke-width:0.264583"
+         x="19.895605"
+         y="52.205452"
+         id="text2-6"><tspan
+           sodipodi:role="line"
+           id="tspan2-2"
+           style="fill:#ffffff;stroke-width:0.264583"
+           x="19.895605"
+           y="52.205452">ISO Date</tspan></text>
+    </g>
+    <g
+       id="g3"
+       transform="translate(0,-1.1731639)">
+      <rect
+         style="fill:#00ff00;stroke-width:0.301395"
+         id="rect3"
+         width="26.458334"
+         height="11.1125"
+         x="0"
+         y="31.071079" />
+      <text
+         xml:space="preserve"
+         style="font-size:3.175px;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#f9f9f9;stroke-width:0.264583"
+         x="5.3091321"
+         y="37.817955"
+         id="text3"><tspan
+           sodipodi:role="line"
+           id="tspan3"
+           style="fill:#f9f9f9;stroke-width:0.264583"
+           x="5.3091321"
+           y="37.817955">Time small</tspan></text>
+    </g>
+    <g
+       id="g5"
+       transform="translate(23.815858,5.468008)">
+      <rect
+         style="fill:#ab37c8;stroke-width:0.409643"
+         id="rect4"
+         width="26.458334"
+         height="13.758333"
+         x="2.6424756"
+         y="23.106991" />
+      <text
+         xml:space="preserve"
+         style="font-size:3.175px;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#ffffff;stroke-width:0.264583"
+         x="8.0405073"
+         y="30.811657"
+         id="text5"><tspan
+           sodipodi:role="line"
+           id="tspan5"
+           style="fill:#ffffff;stroke-width:0.264583"
+           x="8.0405073"
+           y="30.811657">Time large</tspan></text>
+    </g>
+    <g
+       id="g7"
+       transform="translate(-1.9743684,9.705869)">
+      <rect
+         style="fill:#ffffff;stroke-width:0.28127"
+         id="rect6"
+         width="26.458334"
+         height="5.2916665"
+         x="15.203535"
+         y="0.87746429" />
+      <text
+         xml:space="preserve"
+         style="font-size:3.175px;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#ffffff;stroke-width:0.264583"
+         x="20.928591"
+         y="4.3487983"
+         id="text6"><tspan
+           sodipodi:role="line"
+           id="tspan6"
+           style="fill:#000000;stroke-width:0.264583"
+           x="20.928591"
+           y="4.3487983">20px High</tspan></text>
+    </g>
+    <g
+       id="g7-3"
+       transform="translate(-1.9743684,22.935036)">
+      <rect
+         style="fill:#ffffff;stroke-width:0.28127"
+         id="rect6-5"
+         width="26.458334"
+         height="5.2916665"
+         x="15.203535"
+         y="0.87746429" />
+      <text
+         xml:space="preserve"
+         style="font-size:3.175px;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#ffffff;stroke-width:0.264583"
+         x="20.928591"
+         y="4.3487983"
+         id="text6-6"><tspan
+           sodipodi:role="line"
+           id="tspan6-2"
+           style="fill:#000000;stroke-width:0.264583"
+           x="20.928591"
+           y="4.3487983">20px High</tspan></text>
+    </g>
+    <g
+       id="g7-3-0"
+       transform="translate(-1.9743684,40.926702)">
+      <rect
+         style="fill:#ffffff;stroke-width:0.28127"
+         id="rect6-5-9"
+         width="26.458334"
+         height="5.2916665"
+         x="15.203535"
+         y="0.87746429" />
+      <text
+         xml:space="preserve"
+         style="font-size:3.175px;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#ffffff;stroke-width:0.264583"
+         x="20.928591"
+         y="4.3487983"
+         id="text6-6-3"><tspan
+           sodipodi:role="line"
+           id="tspan6-2-6"
+           style="fill:#000000;stroke-width:0.264583"
+           x="20.928591"
+           y="4.3487983">20px High</tspan></text>
+    </g>
+    <g
+       id="g7-3-0-1"
+       transform="translate(-1.9743684,54.155869)">
+      <rect
+         style="fill:#ffffff;stroke-width:0.28127"
+         id="rect6-5-9-8"
+         width="26.458334"
+         height="5.2916665"
+         x="15.203535"
+         y="0.87746429" />
+      <text
+         xml:space="preserve"
+         style="font-size:3.175px;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#ffffff;stroke-width:0.264583"
+         x="20.928591"
+         y="4.3487983"
+         id="text6-6-3-7"><tspan
+           sodipodi:role="line"
+           id="tspan6-2-6-9"
+           style="fill:#000000;stroke-width:0.264583"
+           x="20.928591"
+           y="4.3487983">20px High</tspan></text>
+    </g>
+  </g>
+</svg>

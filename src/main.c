@@ -72,7 +72,7 @@ static void main_window_load(Window *window) {
 
     if (settings.show_digit_shadows) {
         // Create the TextLayer for day of the week
-        s_day_of_week_shadow_layer = text_layer_create(GRect(15, 50, 50, 20));
+        s_day_of_week_shadow_layer = text_layer_create(GRect(15, 65, 50, 20));
         text_layer_set_background_color(s_day_of_week_shadow_layer, GColorClear);
         text_layer_set_text_color(s_day_of_week_shadow_layer, settings.shadow_color);
         text_layer_set_font(s_day_of_week_shadow_layer, font_small);
@@ -81,7 +81,7 @@ static void main_window_load(Window *window) {
         text_layer_set_text(s_day_of_week_shadow_layer, "~~~");
 
         // Create the TextLayer month
-        s_name_of_month_shadow_layer = text_layer_create(GRect(135, 50, 50, 20));
+        s_name_of_month_shadow_layer = text_layer_create(GRect(135, 65, 50, 20));
         text_layer_set_background_color(s_name_of_month_shadow_layer, GColorClear);
         text_layer_set_text_color(s_name_of_month_shadow_layer, settings.shadow_color);
         text_layer_set_font(s_name_of_month_shadow_layer, font_small);
@@ -95,8 +95,8 @@ static void main_window_load(Window *window) {
         // Create the TextLayer for time
         s_time_shadow_layer = text_layer_create(
             larger_time_layer
-                ? GRect(0, bounds.size.h/2 - 52/2, bounds.size.w, 52)
-                : GRect(9, bounds.size.h/2 - 42/2, 144, 42)
+                ? GRect(0, 108, bounds.size.w, 52)
+                : GRect(9, 113, 144, 42)
         );
         text_layer_set_background_color(s_time_shadow_layer, GColorClear);
         text_layer_set_text_color(s_time_shadow_layer, settings.shadow_color);
@@ -107,7 +107,7 @@ static void main_window_load(Window *window) {
 
         if (!larger_time_layer) {
             // Create the TextLayer for AM/PM
-            s_am_pm_shadow_layer = text_layer_create(GRect(153, 93, 47, 20));
+            s_am_pm_shadow_layer = text_layer_create(GRect(153, 113, 47, 20));
             text_layer_set_background_color(s_am_pm_shadow_layer, GColorClear);
             text_layer_set_text_color(s_am_pm_shadow_layer, settings.shadow_color);
             text_layer_set_font(s_am_pm_shadow_layer, font_small);
@@ -116,7 +116,7 @@ static void main_window_load(Window *window) {
             text_layer_set_text(s_am_pm_shadow_layer, " ~~");
 
             // Create the TextLayer for seconds
-            s_seconds_shadow_layer = text_layer_create(GRect(153, 116, 47, 20));
+            s_seconds_shadow_layer = text_layer_create(GRect(153, 136, 47, 20));
             text_layer_set_background_color(s_seconds_shadow_layer, GColorClear);
             text_layer_set_text_color(s_seconds_shadow_layer, settings.shadow_color);
             text_layer_set_font(s_seconds_shadow_layer, font_seconds);
@@ -127,7 +127,7 @@ static void main_window_load(Window *window) {
     }
 
     // Create the TextLayer for day of the week
-    s_day_of_week_layer = text_layer_create(GRect(15, 50, 50, 20));
+    s_day_of_week_layer = text_layer_create(GRect(15, 65, 50, 20));
     text_layer_set_background_color(s_day_of_week_layer, GColorClear);
     text_layer_set_text_color(s_day_of_week_layer, settings.text_color);
     text_layer_set_font(s_day_of_week_layer, font_small);
@@ -135,7 +135,7 @@ static void main_window_load(Window *window) {
     layer_add_child(window_layer, text_layer_get_layer(s_day_of_week_layer));
 
     // Create the TextLayer month
-    s_name_of_month_layer = text_layer_create(GRect(135, 50, 50, 20));
+    s_name_of_month_layer = text_layer_create(GRect(135, 65, 50, 20));
     text_layer_set_background_color(s_name_of_month_layer, GColorClear);
     text_layer_set_text_color(s_name_of_month_layer, settings.text_color);
     text_layer_set_font(s_name_of_month_layer, font_small);
@@ -148,8 +148,8 @@ static void main_window_load(Window *window) {
     // Create the TextLayer for time
     s_time_layer = text_layer_create(
         larger_time_layer
-            ? GRect(0, bounds.size.h/2 - 52/2, bounds.size.w, 52)
-            : GRect(9, bounds.size.h/2 - 42/2, 144, 42)
+            ? GRect(0, 108, bounds.size.w, 52)
+            : GRect(9, 113, 144, 42)
     );
     text_layer_set_background_color(s_time_layer, GColorClear);
     text_layer_set_text_color(s_time_layer, settings.text_color);
@@ -158,7 +158,7 @@ static void main_window_load(Window *window) {
     layer_add_child(window_layer, text_layer_get_layer(s_time_layer));
 
     // Create the TextLayer for AM/PM
-    s_am_pm_layer = text_layer_create(GRect(153, 93, 47, 20));
+    s_am_pm_layer = text_layer_create(GRect(153, 113, 47, 20));
     text_layer_set_background_color(s_am_pm_layer, GColorClear);
     text_layer_set_text_color(s_am_pm_layer, settings.text_color);
     text_layer_set_font(s_am_pm_layer, font_small);
@@ -166,7 +166,7 @@ static void main_window_load(Window *window) {
     layer_add_child(window_layer, text_layer_get_layer(s_am_pm_layer));
 
     // Create the TextLayer for seconds
-    s_seconds_layer = text_layer_create(GRect(153, 116, 47, 20));
+    s_seconds_layer = text_layer_create(GRect(153, 136, 47, 20));
     text_layer_set_background_color(s_seconds_layer, GColorClear);
     text_layer_set_text_color(s_seconds_layer, settings.text_color);
     text_layer_set_font(s_seconds_layer, font_seconds);
@@ -174,9 +174,10 @@ static void main_window_load(Window *window) {
     layer_add_child(window_layer, text_layer_get_layer(s_seconds_layer));
 
     // Create the TextLayer for date
-    s_date_layer = text_layer_create(GRect(0, bounds.size.h / 2 - 25 + 75, bounds.size.w, 50));
+    s_date_layer = text_layer_create(GRect(0, 175, bounds.size.w, 28));
     text_layer_set_background_color(s_date_layer, GColorClear);
     text_layer_set_text_color(s_date_layer, settings.text_color);
+    // This font is called "28" but it's 20px high with 8px padding at the top
     text_layer_set_font(s_date_layer, fonts_get_system_font(FONT_KEY_LECO_28_LIGHT_NUMBERS));
     text_layer_set_text_alignment(s_date_layer, GTextAlignmentCenter);
     layer_add_child(window_layer, text_layer_get_layer(s_date_layer));
