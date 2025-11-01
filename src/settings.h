@@ -16,7 +16,6 @@ typedef struct ClaySettings {
     GColor date_background_color;
     GColor date_boarder_color;
     bool show_seconds;
-    bool show_digit_shadows;
     bool vibrate_on_bluetooth_disconnect;
 } __attribute__((__packed__)) ClaySettings;
 

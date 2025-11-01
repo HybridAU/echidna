@@ -21,7 +21,6 @@ static void load_default_settings() {
     settings.date_background_color = GColorIndigo;
     settings.date_boarder_color = GColorElectricBlue;
     settings.show_seconds = true;
-    settings.show_digit_shadows = true;
     settings.vibrate_on_bluetooth_disconnect = true;
 }
 
@@ -37,73 +36,72 @@ static void save_settings() {
     persist_write_data(SETTINGS_KEY, &settings, sizeof(settings));
 }
 
+// I'm a fan of long and descriptive variable names like "day_of_week_background_color"
+// it can be overly verbose, but it's also very easy to read. This is especially helpful when
+// taken out of context. However, there seems to be an upper limit on the number of characters
+// you can use clay message keys, so I'm using keys like "bg_c" for "background_color".
 void settings_inbox_received_handler(DictionaryIterator *iter, void *context) {
-    Tuple *background_color_t = dict_find(iter, MESSAGE_KEY_background_color);
+    Tuple *background_color_t = dict_find(iter, MESSAGE_KEY_bg_c);
     if (background_color_t) {
         settings.background_color = GColorFromHEX(background_color_t->value->int32);
     }
 
-    Tuple *text_color_t = dict_find(iter, MESSAGE_KEY_text_color);
+    Tuple *text_color_t = dict_find(iter, MESSAGE_KEY_t_c);
     if (text_color_t) {
         settings.text_color = GColorFromHEX(text_color_t->value->int32);
     }
 
-    Tuple *shadow_color_t = dict_find(iter, MESSAGE_KEY_shadow_color);
+    Tuple *shadow_color_t = dict_find(iter, MESSAGE_KEY_s_c);
     if (shadow_color_t) {
         settings.shadow_color = GColorFromHEX(shadow_color_t->value->int32);
     }
 
-    Tuple *day_of_week_background_color_t = dict_find(iter, MESSAGE_KEY_day_of_week_background_color);
+    Tuple *day_of_week_background_color_t = dict_find(iter, MESSAGE_KEY_dow_bg);
     if (day_of_week_background_color_t) {
         settings.day_of_week_background_color = GColorFromHEX(day_of_week_background_color_t->value->int32);
     }
 
-    Tuple *day_of_week_boarder_color_t = dict_find(iter, MESSAGE_KEY_day_of_week_boarder_color);
+    Tuple *day_of_week_boarder_color_t = dict_find(iter, MESSAGE_KEY_dow_l);
     if (day_of_week_boarder_color_t) {
         settings.day_of_week_boarder_color = GColorFromHEX(day_of_week_boarder_color_t->value->int32);
     }
 
-    Tuple *month_background_color_t = dict_find(iter, MESSAGE_KEY_month_background_color);
+    Tuple *month_background_color_t = dict_find(iter, MESSAGE_KEY_m_bg);
     if (month_background_color_t) {
         settings.month_background_color = GColorFromHEX(month_background_color_t->value->int32);
     }
 
-    Tuple *month_boarder_color_t = dict_find(iter, MESSAGE_KEY_month_boarder_color);
+    Tuple *month_boarder_color_t = dict_find(iter, MESSAGE_KEY_m_l);
     if (month_boarder_color_t) {
         settings.month_boarder_color = GColorFromHEX(month_boarder_color_t->value->int32);
     }
 
-    Tuple *time_background_color_t = dict_find(iter, MESSAGE_KEY_time_background_color);
+    Tuple *time_background_color_t = dict_find(iter, MESSAGE_KEY_t_bg);
     if (time_background_color_t) {
         settings.time_background_color = GColorFromHEX(time_background_color_t->value->int32);
     }
 
-    Tuple *time_boarder_color_t = dict_find(iter, MESSAGE_KEY_time_boarder_color);
+    Tuple *time_boarder_color_t = dict_find(iter, MESSAGE_KEY_t_l);
     if (time_boarder_color_t) {
         settings.time_boarder_color = GColorFromHEX(time_boarder_color_t->value->int32);
     }
 
-    Tuple *date_background_color_t = dict_find(iter, MESSAGE_KEY_date_background_color);
+    Tuple *date_background_color_t = dict_find(iter, MESSAGE_KEY_d_bg);
     if (date_background_color_t) {
         settings.date_background_color = GColorFromHEX(date_background_color_t->value->int32);
     }
 
-    Tuple *date_boarder_color_t = dict_find(iter, MESSAGE_KEY_date_boarder_color);
+    Tuple *date_boarder_color_t = dict_find(iter, MESSAGE_KEY_d_l);
     if (date_boarder_color_t) {
         settings.date_boarder_color = GColorFromHEX(date_boarder_color_t->value->int32);
     }
 
-    Tuple *show_seconds_t = dict_find(iter, MESSAGE_KEY_show_seconds);
+    Tuple *show_seconds_t = dict_find(iter, MESSAGE_KEY_sec);
     if (show_seconds_t) {
         settings.show_seconds = show_seconds_t->value->int32 == 1;
     }
 
-    Tuple *show_digit_shadows_t = dict_find(iter, MESSAGE_KEY_show_digit_shadows);
-    if (show_digit_shadows_t) {
-        settings.show_digit_shadows = show_digit_shadows_t->value->int32 == 1;
-    }
-
-    Tuple *vibrate_on_bluetooth_disconnect_t = dict_find(iter, MESSAGE_KEY_vibrate_on_bluetooth_disconnect);
+    Tuple *vibrate_on_bluetooth_disconnect_t = dict_find(iter, MESSAGE_KEY_vb_b);
     if (vibrate_on_bluetooth_disconnect_t) {
         settings.vibrate_on_bluetooth_disconnect = vibrate_on_bluetooth_disconnect_t->value->int32 == 1;
     }
