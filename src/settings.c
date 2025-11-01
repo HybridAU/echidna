@@ -10,8 +10,16 @@ ClaySettings settings;
 
 static void load_default_settings() {
     settings.background_color = GColorBlack;
-    settings.text_color = GColorCeleste;
+    settings.text_color = GColorPastelYellow;
     settings.shadow_color = GColorOxfordBlue;
+    settings.day_of_week_background_color = GColorIndigo;
+    settings.day_of_week_boarder_color = GColorElectricBlue;
+    settings.month_background_color = GColorIndigo;
+    settings.month_boarder_color = GColorElectricBlue;
+    settings.time_background_color = GColorIndigo;
+    settings.time_boarder_color = GColorElectricBlue;
+    settings.date_background_color = GColorIndigo;
+    settings.date_boarder_color = GColorElectricBlue;
     settings.show_seconds = true;
     settings.show_digit_shadows = true;
     settings.vibrate_on_bluetooth_disconnect = true;
@@ -43,6 +51,46 @@ void settings_inbox_received_handler(DictionaryIterator *iter, void *context) {
     Tuple *shadow_color_t = dict_find(iter, MESSAGE_KEY_shadow_color);
     if (shadow_color_t) {
         settings.shadow_color = GColorFromHEX(shadow_color_t->value->int32);
+    }
+
+    Tuple *day_of_week_background_color_t = dict_find(iter, MESSAGE_KEY_day_of_week_background_color);
+    if (day_of_week_background_color_t) {
+        settings.day_of_week_background_color = GColorFromHEX(day_of_week_background_color_t->value->int32);
+    }
+
+    Tuple *day_of_week_boarder_color_t = dict_find(iter, MESSAGE_KEY_day_of_week_boarder_color);
+    if (day_of_week_boarder_color_t) {
+        settings.day_of_week_boarder_color = GColorFromHEX(day_of_week_boarder_color_t->value->int32);
+    }
+
+    Tuple *month_background_color_t = dict_find(iter, MESSAGE_KEY_month_background_color);
+    if (month_background_color_t) {
+        settings.month_background_color = GColorFromHEX(month_background_color_t->value->int32);
+    }
+
+    Tuple *month_boarder_color_t = dict_find(iter, MESSAGE_KEY_month_boarder_color);
+    if (month_boarder_color_t) {
+        settings.month_boarder_color = GColorFromHEX(month_boarder_color_t->value->int32);
+    }
+
+    Tuple *time_background_color_t = dict_find(iter, MESSAGE_KEY_time_background_color);
+    if (time_background_color_t) {
+        settings.time_background_color = GColorFromHEX(time_background_color_t->value->int32);
+    }
+
+    Tuple *time_boarder_color_t = dict_find(iter, MESSAGE_KEY_time_boarder_color);
+    if (time_boarder_color_t) {
+        settings.time_boarder_color = GColorFromHEX(time_boarder_color_t->value->int32);
+    }
+
+    Tuple *date_background_color_t = dict_find(iter, MESSAGE_KEY_date_background_color);
+    if (date_background_color_t) {
+        settings.date_background_color = GColorFromHEX(date_background_color_t->value->int32);
+    }
+
+    Tuple *date_boarder_color_t = dict_find(iter, MESSAGE_KEY_date_boarder_color);
+    if (date_boarder_color_t) {
+        settings.date_boarder_color = GColorFromHEX(date_boarder_color_t->value->int32);
     }
 
     Tuple *show_seconds_t = dict_find(iter, MESSAGE_KEY_show_seconds);
