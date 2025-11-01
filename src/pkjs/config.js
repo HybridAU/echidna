@@ -47,7 +47,7 @@ module.exports = [
             },
             {
                 "type": "color",
-                "messageKey": "bat_sc",
+                "messageKey": "bat_ts",
                 "defaultValue": "0x000055",
                 "label": "Battery text shadow color",
                 "sunlight": false
@@ -70,7 +70,7 @@ module.exports = [
             },
             {
                 "type": "color",
-                "messageKey": "dow_sc",
+                "messageKey": "dow_ts",
                 "defaultValue": "0x000055",
                 "label": "Day of week text shadow color",
                 "sunlight": false
@@ -107,7 +107,7 @@ module.exports = [
             },
             {
                 "type": "color",
-                "messageKey": "m_sc",
+                "messageKey": "m_ts",
                 "defaultValue": "0x000055",
                 "label": "Month text shadow color",
                 "sunlight": false
@@ -144,7 +144,7 @@ module.exports = [
             },
             {
                 "type": "color",
-                "messageKey": "t_sc",
+                "messageKey": "t_ts",
                 "defaultValue": "0x000055",
                 "label": "Time text shadow color",
                 "sunlight": false
@@ -181,7 +181,7 @@ module.exports = [
             },
             {
                 "type": "color",
-                "messageKey": "d_sc",
+                "messageKey": "d_ts",
                 "defaultValue": "0x000055",
                 "label": "Date text shadow color",
                 "sunlight": false
