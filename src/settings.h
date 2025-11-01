@@ -4,7 +4,7 @@
 #define SETTINGS_KEY 1
 
 typedef struct ClaySettings {
-    GColor background_color;
+    GColor main_background_color;
     GColor text_color;
     GColor shadow_color;
     GColor day_of_week_background_color;

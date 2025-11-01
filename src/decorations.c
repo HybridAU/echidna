@@ -11,7 +11,7 @@ static Layer *s_date_background_layer;
 
 static void background_layer_update_proc(Layer *layer, GContext *ctx) {
     GRect bounds = layer_get_bounds(layer);
-    graphics_context_set_fill_color(ctx, settings.background_color);
+    graphics_context_set_fill_color(ctx, settings.main_background_color);
     graphics_fill_rect(ctx, bounds, 0, GCornerNone);
 }
 

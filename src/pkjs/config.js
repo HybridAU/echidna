@@ -14,7 +14,7 @@ module.exports = [
                 "type": "color",
                 "messageKey": "bg_c",
                 "defaultValue": "0x000000",
-                "label": "Background color",
+                "label": "Main background color",
                 "sunlight": false
             },
             {

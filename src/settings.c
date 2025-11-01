@@ -9,7 +9,7 @@
 ClaySettings settings;
 
 static void load_default_settings() {
-    settings.background_color = GColorBlack;
+    settings.main_background_color = GColorBlack;
     settings.text_color = GColorPastelYellow;
     settings.shadow_color = GColorOxfordBlue;
     settings.day_of_week_background_color = GColorIndigo;
@@ -39,11 +39,11 @@ static void save_settings() {
 // I'm a fan of long and descriptive variable names like "day_of_week_background_color"
 // it can be overly verbose, but it's also very easy to read. This is especially helpful when
 // taken out of context. However, there seems to be an upper limit on the number of characters
-// you can use clay message keys, so I'm using keys like "bg_c" for "background_color".
+// you can use clay message keys, so I'm using keys like "bg_c" for "main_background_color".
 void settings_inbox_received_handler(DictionaryIterator *iter, void *context) {
-    Tuple *background_color_t = dict_find(iter, MESSAGE_KEY_bg_c);
-    if (background_color_t) {
-        settings.background_color = GColorFromHEX(background_color_t->value->int32);
+    Tuple *main_background_color_t = dict_find(iter, MESSAGE_KEY_bg_c);
+    if (main_background_color_t) {
+        settings.main_background_color = GColorFromHEX(main_background_color_t->value->int32);
     }
 
     Tuple *text_color_t = dict_find(iter, MESSAGE_KEY_t_c);
