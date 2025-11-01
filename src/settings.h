@@ -9,7 +9,6 @@ typedef struct ClaySettings {
     bool vibrate_on_bluetooth_disconnect;
 
     GColor battery_text_color;
-    GColor battery_text_shadow_color;
 
     GColor day_of_week_text_color;
     GColor day_of_week_text_shadow_color;

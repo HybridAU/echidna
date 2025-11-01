@@ -12,7 +12,6 @@ static void load_default_settings() {
     settings.main_background_color = GColorBlack;
 
     settings.battery_text_color = GColorPastelYellow;
-    settings.battery_text_shadow_color = GColorOxfordBlue;
 
     settings.day_of_week_text_color = GColorPastelYellow;
     settings.day_of_week_text_shadow_color = GColorOxfordBlue;
@@ -72,10 +71,6 @@ void settings_inbox_received_handler(DictionaryIterator *iter, void *context) {
     Tuple *battery_text_color_t = dict_find(iter, MESSAGE_KEY_bat_tc);
     if (battery_text_color_t) {
         settings.battery_text_color = GColorFromHEX(battery_text_color_t->value->int32);
-    }
-    Tuple *battery_text_shadow_color_t = dict_find(iter, MESSAGE_KEY_bat_ts);
-    if (battery_text_shadow_color_t) {
-        settings.battery_text_shadow_color = GColorFromHEX(battery_text_shadow_color_t->value->int32);
     }
 
     Tuple *day_of_week_text_color_t = dict_find(iter, MESSAGE_KEY_dow_tc);

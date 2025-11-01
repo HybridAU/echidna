@@ -44,13 +44,6 @@ module.exports = [
                 "defaultValue": "0xAAFFFF",
                 "label": "Battery text color",
                 "sunlight": false
-            },
-            {
-                "type": "color",
-                "messageKey": "bat_ts",
-                "defaultValue": "0x000055",
-                "label": "Battery text shadow color",
-                "sunlight": false
             }
         ]
     },
