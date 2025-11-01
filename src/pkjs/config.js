@@ -8,93 +8,14 @@ module.exports = [
         "items": [
             {
                 "type": "heading",
-                "defaultValue": "Colors"
+                "defaultValue": "General"
             },
             {
                 "type": "color",
-                "messageKey": "bg_c",
+                "messageKey": "bc",
                 "defaultValue": "0x000000",
                 "label": "Main background color",
                 "sunlight": false
-            },
-            {
-                "type": "color",
-                "messageKey": "t_c",
-                "defaultValue": "0xAAFFFF",
-                "label": "Text color",
-                "sunlight": false
-            },
-            {
-                "type": "color",
-                "messageKey": "s_c",
-                "defaultValue": "0x000055",
-                "label": "Text shadow color",
-                "sunlight": false
-            },
-            {
-                "type": "color",
-                "messageKey": "dow_bg",
-                "defaultValue": "0x5500AA",
-                "label": "Day of week background color",
-                "sunlight": false
-            },
-            {
-                "type": "color",
-                "messageKey": "dow_l",
-                "defaultValue": "0xFFFFAA",
-                "label": "Day of week boarder color",
-                "sunlight": false
-            },
-            {
-                "type": "color",
-                "messageKey": "m_bg",
-                "defaultValue": "0x5500AA",
-                "label": "Month background color",
-                "sunlight": false
-            },
-            {
-                "type": "color",
-                "messageKey": "m_l",
-                "defaultValue": "0xFFFFAA",
-                "label": "Month boarder color",
-                "sunlight": false
-            },
-            {
-                "type": "color",
-                "messageKey": "t_bg",
-                "defaultValue": "0x5500AA",
-                "label": "Time background color",
-                "sunlight": false
-            },
-            {
-                "type": "color",
-                "messageKey": "t_l",
-                "defaultValue": "0xFFFFAA",
-                "label": "Time boarder color",
-                "sunlight": false
-            },
-            {
-                "type": "color",
-                "messageKey": "d_bg",
-                "defaultValue": "0x5500AA",
-                "label": "Date background color",
-                "sunlight": false
-            },
-            {
-                "type": "color",
-                "messageKey": "d_l",
-                "defaultValue": "0xFFFFAA",
-                "label": "Date boarder color",
-                "sunlight": false
-            },
-        ]
-    },
-    {
-        "type": "section",
-        "items": [
-            {
-                "type": "heading",
-                "defaultValue": "More Settings"
             },
             {
                 "type": "toggle",
@@ -107,7 +28,178 @@ module.exports = [
                 "messageKey": "vb_b",
                 "label": "Vibrate on bluetooth disconnect",
                 "defaultValue": true
+            }
+        ]
+    },
+    {
+        "type": "section",
+        "items": [
+            {
+                "type": "heading",
+                "defaultValue": "Battery"
             },
+            {
+                "type": "color",
+                "messageKey": "bat_tc",
+                "defaultValue": "0xAAFFFF",
+                "label": "Battery text color",
+                "sunlight": false
+            },
+            {
+                "type": "color",
+                "messageKey": "bat_sc",
+                "defaultValue": "0x000055",
+                "label": "Battery text shadow color",
+                "sunlight": false
+            }
+        ]
+    },
+    {
+        "type": "section",
+        "items": [
+            {
+                "type": "heading",
+                "defaultValue": "Day of week"
+            },
+            {
+                "type": "color",
+                "messageKey": "dow_tc",
+                "defaultValue": "0xAAFFFF",
+                "label": "Day of week text color",
+                "sunlight": false
+            },
+            {
+                "type": "color",
+                "messageKey": "dow_sc",
+                "defaultValue": "0x000055",
+                "label": "Day of week text shadow color",
+                "sunlight": false
+            },
+            {
+                "type": "color",
+                "messageKey": "dow_bg",
+                "defaultValue": "0x5500AA",
+                "label": "Day of week background color",
+                "sunlight": false
+            },
+            {
+                "type": "color",
+                "messageKey": "dow_b",
+                "defaultValue": "0x55FFFF",
+                "label": "Day of week boarder color",
+                "sunlight": false
+            }
+        ]
+    },
+    {
+        "type": "section",
+        "items": [
+            {
+                "type": "heading",
+                "defaultValue": "Month"
+            },
+            {
+                "type": "color",
+                "messageKey": "m_tc",
+                "defaultValue": "0xAAFFFF",
+                "label": "Month text color",
+                "sunlight": false
+            },
+            {
+                "type": "color",
+                "messageKey": "m_sc",
+                "defaultValue": "0x000055",
+                "label": "Month text shadow color",
+                "sunlight": false
+            },
+            {
+                "type": "color",
+                "messageKey": "m_bg",
+                "defaultValue": "0x5500AA",
+                "label": "Month background color",
+                "sunlight": false
+            },
+            {
+                "type": "color",
+                "messageKey": "m_b",
+                "defaultValue": "0x55FFFF",
+                "label": "Month boarder color",
+                "sunlight": false
+            }
+        ]
+    },
+    {
+        "type": "section",
+        "items": [
+            {
+                "type": "heading",
+                "defaultValue": "Time"
+            },
+            {
+                "type": "color",
+                "messageKey": "t_tc",
+                "defaultValue": "0xAAFFFF",
+                "label": "Time text color",
+                "sunlight": false
+            },
+            {
+                "type": "color",
+                "messageKey": "t_sc",
+                "defaultValue": "0x000055",
+                "label": "Time text shadow color",
+                "sunlight": false
+            },
+            {
+                "type": "color",
+                "messageKey": "t_bg",
+                "defaultValue": "0x5500AA",
+                "label": "Time background color",
+                "sunlight": false
+            },
+            {
+                "type": "color",
+                "messageKey": "t_b",
+                "defaultValue": "0x55FFFF",
+                "label": "Time boarder color",
+                "sunlight": false
+            }
+        ]
+    },
+    {
+        "type": "section",
+        "items": [
+            {
+                "type": "heading",
+                "defaultValue": "Date"
+            },
+            {
+                "type": "color",
+                "messageKey": "d_tc",
+                "defaultValue": "0xAAFFFF",
+                "label": "Date text color",
+                "sunlight": false
+            },
+            {
+                "type": "color",
+                "messageKey": "d_sc",
+                "defaultValue": "0x000055",
+                "label": "Date text shadow color",
+                "sunlight": false
+            },
+            {
+                "type": "color",
+                "messageKey": "d_bg",
+                "defaultValue": "0x5500AA",
+                "label": "Date background color",
+                "sunlight": false
+            },
+            {
+                "type": "color",
+                "messageKey": "d_b",
+                "defaultValue": "0x55FFFF",
+                "label": "Date boarder color",
+                "sunlight": false
+            }
         ]
     },
     {

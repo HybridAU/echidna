@@ -26,11 +26,11 @@ static void battery_update_proc(Layer *layer, GContext *ctx) {
     // graphics_fill_rect(ctx, bounds, 0, GCornerNone);
 
     // Draw the terminal
-    graphics_context_set_fill_color(ctx, settings.text_color);
+    graphics_context_set_fill_color(ctx, settings.battery_text_color);
     graphics_fill_rect(ctx, GRect(56, 5, 4, 2), 0, GCornerNone);
 
     // Draw battery outline
-    graphics_context_set_stroke_color(ctx, settings.text_color);
+    graphics_context_set_stroke_color(ctx, settings.battery_text_color);
     graphics_draw_rect(ctx, GRect(53, 7, 10, 18));
 
     // Draw the battery charge level
@@ -67,10 +67,11 @@ void battery_init() {
     layer_set_update_proc(s_battery_layer, battery_update_proc);
     // Add to Window
     layer_add_child(window_get_root_layer(main_window), s_battery_layer);
+    // TODO there is no battery text shadow
     // Add battery percentage as text
     s_battery_percentage_layer = text_layer_create(GRect(0, 4, 50, 30));
     text_layer_set_background_color(s_battery_percentage_layer, GColorClear);
-    text_layer_set_text_color(s_battery_percentage_layer, settings.text_color);
+    text_layer_set_text_color(s_battery_percentage_layer, settings.battery_text_color);
     text_layer_set_font(s_battery_percentage_layer, font_seconds);
     text_layer_set_text_alignment(s_battery_percentage_layer, GTextAlignmentRight);
     layer_add_child(s_battery_layer, text_layer_get_layer(s_battery_percentage_layer));
