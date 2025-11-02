@@ -156,7 +156,13 @@ void settings_init(void) {
     load_settings();
 
     app_message_register_inbox_received(settings_inbox_received_handler);
-    app_message_open(app_message_inbox_size_maximum(), app_message_outbox_size_maximum());
+    // I originally had this set to 128 (didn't really think about it, just copied the value from
+    // https://developer.rebble.io/tutorials/watchface-tutorial/part3/#preparing-appmessage )
+    // But then I ran into a bug where I couldn't configure the app because my message was too large
+    // (see above) so I set it to app_message_inbox_size_maximum() which is marked as "best practice" on
+    // https://developer.rebble.io/docs/c/Foundation/AppMessage/, but then it throws a warning in the logs
+    // about excessive memory usage. So I've gone with 512 as a happy middle ground.
+    app_message_open(512, 512);
 }
 
 void settings_deinit() {
