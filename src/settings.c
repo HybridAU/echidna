@@ -51,8 +51,12 @@ static void save_settings() {
 
 // I'm a fan of long and descriptive variable names like "day_of_week_background_color"
 // it can be overly verbose, but it's also very easy to read. This is especially helpful when
-// taken out of context. However, there seems to be an upper limit on the number of characters
-// you can use clay message keys, so I'm using keys like "bc" for "main_background_color".
+// taken out of context. However, there is an upper limit on the number of characters you can
+// use. I thought this was a bug in clay, but it was how I was calling `app_message_open`,
+// I'd set a buffer that was too small there is a warning about that on this page.
+// https://developer.rebble.io/docs/c/Foundation/AppMessage/
+//
+// Anyway, the results is that I'm using keys like "bc" for "main_background_color".
 void settings_inbox_received_handler(DictionaryIterator *iter, void *context) {
     // Genearl
     Tuple *main_background_color_t = dict_find(iter, MESSAGE_KEY_bc);
@@ -152,7 +156,7 @@ void settings_init(void) {
     load_settings();
 
     app_message_register_inbox_received(settings_inbox_received_handler);
-    app_message_open(128,128);
+    app_message_open(app_message_inbox_size_maximum(), app_message_outbox_size_maximum());
 }
 
 void settings_deinit() {
