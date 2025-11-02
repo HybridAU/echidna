@@ -27,11 +27,11 @@ static void battery_callback(BatteryChargeState state) {
 static void battery_update_proc(Layer *layer, GContext *ctx) {
     // Draw the terminal
     graphics_context_set_fill_color(ctx, settings.battery_text_color);
-    graphics_fill_rect(ctx, GRect(56, 3, 4, 2), 0, GCornerNone);
+    graphics_fill_rect(ctx, GRect(56, 2, 4, 2), 0, GCornerNone);
 
     // Draw battery outline
     graphics_context_set_stroke_color(ctx, settings.battery_text_color);
-    graphics_draw_rect(ctx, GRect(52, 5, 12, 20));
+    graphics_draw_rect(ctx, GRect(52, 4, 12, 20));
 
     // Draw the battery charge level
     int height = s_battery_level * 18 / 100;
@@ -50,7 +50,7 @@ static void battery_update_proc(Layer *layer, GContext *ctx) {
     else { // less than 10%
         graphics_context_set_fill_color(ctx, GColorDarkCandyAppleRed);
     }
-    graphics_fill_rect(ctx, GRect(53, 24-height, 10, height), 0, GCornerNone);
+    graphics_fill_rect(ctx, GRect(53, 23-height, 10, height), 0, GCornerNone);
     static char percentage_buffer[20];
     snprintf(percentage_buffer, sizeof(percentage_buffer),  "%d", s_battery_level);
     text_layer_set_text(s_battery_percentage_layer, percentage_buffer);
