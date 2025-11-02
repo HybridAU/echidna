@@ -88,8 +88,13 @@
         },
         {
           "type": "png",
-          "name": "IMAGE_CHARGING_ICON",
-          "file": "images/charging.png"
+          "name": "IMAGE_CHARGING_YELLOW_ICON",
+          "file": "images/charging-yellow.png"
+        },
+        {
+          "type": "png",
+          "name": "IMAGE_CHARGING_BLUE_ICON",
+          "file": "images/charging-blue.png"
         }
       ]
     }

@@ -10,7 +10,7 @@
 
 static int s_battery_level;
 static bool s_battery_charging;
-static GBitmap *s_charging_icon_bitmap;
+static GBitmap *s_charging_yellow_icon_bitmap, *s_charging_blue_icon_bitmap;
 static Layer *s_battery_layer;
 static Layer *s_charging_layer;
 static TextLayer *s_battery_percentage_layer;
@@ -58,12 +58,34 @@ static void battery_update_proc(Layer *layer, GContext *ctx) {
 
 static void charging_update_proc(Layer *layer, GContext *ctx) {
     if (s_battery_charging) {
-        graphics_context_set_compositing_mode(ctx, GCompOpSet);
-        graphics_draw_bitmap_in_rect(
-            ctx,
-            s_charging_icon_bitmap,
-            gbitmap_get_bounds(s_charging_icon_bitmap)
-        );
+        // If the background is a light color, use the blue icon for contrast
+        if (
+            gcolor_equal(settings.main_background_color, GColorWhite) ||
+            gcolor_equal(settings.main_background_color, GColorLightGray) ||
+            gcolor_equal(settings.main_background_color, GColorPastelYellow) ||
+            gcolor_equal(settings.main_background_color, GColorIcterine) ||
+            gcolor_equal(settings.main_background_color, GColorRajah) ||
+            gcolor_equal(settings.main_background_color, GColorChromeYellow) ||
+            gcolor_equal(settings.main_background_color, GColorYellow) ||
+            gcolor_equal(settings.main_background_color, GColorMintGreen) ||
+            gcolor_equal(settings.main_background_color, GColorInchworm) ||
+            gcolor_equal(settings.main_background_color, GColorSpringBud) ||
+            gcolor_equal(settings.main_background_color, GColorMelon)
+        ) {
+            graphics_context_set_compositing_mode(ctx, GCompOpSet);
+            graphics_draw_bitmap_in_rect(
+                ctx,
+                s_charging_blue_icon_bitmap,
+                gbitmap_get_bounds(s_charging_blue_icon_bitmap)
+            );
+        } else {
+            graphics_context_set_compositing_mode(ctx, GCompOpSet);
+            graphics_draw_bitmap_in_rect(
+                ctx,
+                s_charging_yellow_icon_bitmap,
+                gbitmap_get_bounds(s_charging_yellow_icon_bitmap)
+            );
+        }
     }
 }
 
@@ -81,7 +103,7 @@ void battery_init() {
     layer_add_child(window_get_root_layer(main_window), s_battery_layer);
 
     // Add charging icon
-    s_charging_layer = layer_create(GRect(182, 10, 50, 30));
+    s_charging_layer = layer_create(GRect(184, 15, 50, 30));
     layer_set_update_proc(s_charging_layer, charging_update_proc);
     layer_add_child(window_get_root_layer(main_window), s_charging_layer);
 
@@ -94,7 +116,8 @@ void battery_init() {
     layer_add_child(s_battery_layer, text_layer_get_layer(s_battery_percentage_layer));
 
     // Add charging icon
-    s_charging_icon_bitmap = gbitmap_create_with_resource(RESOURCE_ID_IMAGE_CHARGING_ICON);
+    s_charging_yellow_icon_bitmap = gbitmap_create_with_resource(RESOURCE_ID_IMAGE_CHARGING_YELLOW_ICON);
+    s_charging_blue_icon_bitmap = gbitmap_create_with_resource(RESOURCE_ID_IMAGE_CHARGING_BLUE_ICON);
 
     // Register for battery level updates
     battery_state_service_subscribe(battery_callback);
@@ -103,7 +126,8 @@ void battery_init() {
 
 void battery_deinit() {
     text_layer_destroy(s_battery_percentage_layer);
-    gbitmap_destroy(s_charging_icon_bitmap);
+    gbitmap_destroy(s_charging_yellow_icon_bitmap);
+    gbitmap_destroy(s_charging_blue_icon_bitmap);
     layer_destroy(s_charging_layer);
     layer_destroy(s_battery_layer);
 }
