@@ -85,6 +85,11 @@
           "type": "png",
           "name": "IMAGE_BLUETOOTH_DISCONNECTED_ICON",
           "file": "images/bluetooth-disconnected.png"
+        },
+        {
+          "type": "png",
+          "name": "IMAGE_CHARGING_ICON",
+          "file": "images/charging.png"
         }
       ]
     }
