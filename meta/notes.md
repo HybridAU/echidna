@@ -21,3 +21,9 @@ Time (large) 52px high, 16px padding left and right
 ISO Date 20px high, ~20px padding left and right (it's not a fixed width font, so it changes)
 
 Add 5px padding above and below, and a 20px gap between each element.
+
+# Making a gif
+```bash
+ffmpeg -i "pebble_%04d.png" -vf "palettegen" palette.png
+ffmpeg -framerate 1 -i "pebble_%04d.png" -i palette.png -lavfi paletteuse screenshot.gif
+```
