@@ -8,6 +8,38 @@ module.exports = [
         "items": [
             {
                 "type": "heading",
+                "defaultValue": "Themes"
+            },
+            {
+                "type": "select",
+                "id": "themeSelect",
+                "label": "Load a pre-built theme",
+                "options": [
+                    {
+                        "label": "",
+                        "value": ""
+                    },
+                    {
+                        "label": "Echidna",
+                        "value": "echidna"
+                    },
+                    {
+                        "label": "Marie Kondo",
+                        "value": "mariekondo"
+                    },
+                    {
+                        "label": "Matrix",
+                        "value": "matrix"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "type": "section",
+        "items": [
+            {
+                "type": "heading",
                 "defaultValue": "General"
             },
             {

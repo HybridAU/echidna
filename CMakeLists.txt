@@ -3,7 +3,7 @@ project("Echidna")
 
 set(CMAKE_C_STANDARD 11)
 
-include_directories("~/.pebble-sdk/SDKs/4.5/sdk-core/pebble/emery/include" src)
+include_directories("~/.pebble-sdk/SDKs/current/sdk-core/pebble/emery/include" src)
 add_executable(target
     src/battery.c
     src/battery.h
