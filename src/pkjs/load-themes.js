@@ -8,6 +8,9 @@ module.exports = function(minified) {
     const oxfordBlue = "000055"
     const indigo = "5500AA"
     const electricBlue = "55FFFF"
+    const brightGreen = "55FF00"
+    const midnightGreen = "005555"
+    const darkGreen = "005500"
 
     function toggleBackground() {
         if (this.get() === "echidna") {
@@ -54,6 +57,29 @@ module.exports = function(minified) {
             clayConfig.getItemByMessageKey("d_ts").set(white);
             clayConfig.getItemByMessageKey("d_bg").set(white);
             clayConfig.getItemByMessageKey("d_b").set(white);
+        }
+
+        if (this.get() === "matrix") {
+            clayConfig.getItemByMessageKey("bc").set(black);
+            clayConfig.getItemByMessageKey("sec").set(true);
+            clayConfig.getItemByMessageKey("vb_b").set(true);
+            clayConfig.getItemByMessageKey("bat_tc").set(brightGreen);
+            clayConfig.getItemByMessageKey("dow_tc").set(brightGreen);
+            clayConfig.getItemByMessageKey("dow_ts").set(midnightGreen);
+            clayConfig.getItemByMessageKey("dow_bg").set(darkGreen);
+            clayConfig.getItemByMessageKey("dow_b").set(black);
+            clayConfig.getItemByMessageKey("m_tc").set(brightGreen);
+            clayConfig.getItemByMessageKey("m_ts").set(midnightGreen);
+            clayConfig.getItemByMessageKey("m_bg").set(darkGreen);
+            clayConfig.getItemByMessageKey("m_b").set(black);
+            clayConfig.getItemByMessageKey("t_tc").set(brightGreen);
+            clayConfig.getItemByMessageKey("t_ts").set(midnightGreen);
+            clayConfig.getItemByMessageKey("t_bg").set(darkGreen);
+            clayConfig.getItemByMessageKey("t_b").set(brightGreen);
+            clayConfig.getItemByMessageKey("d_tc").set(brightGreen);
+            clayConfig.getItemByMessageKey("d_ts").set(midnightGreen);
+            clayConfig.getItemByMessageKey("d_bg").set(darkGreen);
+            clayConfig.getItemByMessageKey("d_b").set(black);
         }
     }
 
