@@ -30,6 +30,10 @@ module.exports = [
                     {
                         "label": "Matrix",
                         "value": "matrix"
+                    },
+                    {
+                        "label": "Defcon",
+                        "value": "defcon"
                     }
                 ]
             }

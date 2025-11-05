@@ -2,15 +2,17 @@ module.exports = function(minified) {
     const clayConfig = this;
     const _ = minified._;
 
-    const black = "000000"
-    const white = "FFFFFF"
-    const pastelYellow = "FFFFAA"
-    const oxfordBlue = "000055"
-    const indigo = "5500AA"
-    const electricBlue = "55FFFF"
-    const brightGreen = "55FF00"
-    const midnightGreen = "005555"
-    const darkGreen = "005500"
+    const black = "#000000"
+    const white = "#FFFFFF"
+    const pastelYellow = "#FFFFAA"
+    const oxfordBlue = "#000055"
+    const indigo = "#5500AA"
+    const electricBlue = "#55FFFF"
+    const brightGreen = "#55FF00"
+    const midnightGreen = "#005555"
+    const darkGreen = "#005500"
+    const folly = "#ff0055"
+    const bulgarianRose = "#550000"
 
     function toggleBackground() {
         if (this.get() === "echidna") {
@@ -79,6 +81,29 @@ module.exports = function(minified) {
             clayConfig.getItemByMessageKey("d_tc").set(brightGreen);
             clayConfig.getItemByMessageKey("d_ts").set(midnightGreen);
             clayConfig.getItemByMessageKey("d_bg").set(darkGreen);
+            clayConfig.getItemByMessageKey("d_b").set(black);
+        }
+
+        if (this.get() === "defcon") {
+            clayConfig.getItemByMessageKey("bc").set(black);
+            clayConfig.getItemByMessageKey("sec").set(true);
+            clayConfig.getItemByMessageKey("vb_b").set(true);
+            clayConfig.getItemByMessageKey("bat_tc").set(folly);
+            clayConfig.getItemByMessageKey("dow_tc").set(folly);
+            clayConfig.getItemByMessageKey("dow_ts").set(bulgarianRose);
+            clayConfig.getItemByMessageKey("dow_bg").set(black);
+            clayConfig.getItemByMessageKey("dow_b").set(black);
+            clayConfig.getItemByMessageKey("m_tc").set(folly);
+            clayConfig.getItemByMessageKey("m_ts").set(bulgarianRose);
+            clayConfig.getItemByMessageKey("m_bg").set(black);
+            clayConfig.getItemByMessageKey("m_b").set(black);
+            clayConfig.getItemByMessageKey("t_tc").set(folly);
+            clayConfig.getItemByMessageKey("t_ts").set(bulgarianRose);
+            clayConfig.getItemByMessageKey("t_bg").set(black);
+            clayConfig.getItemByMessageKey("t_b").set(black);
+            clayConfig.getItemByMessageKey("d_tc").set(folly);
+            clayConfig.getItemByMessageKey("d_ts").set(bulgarianRose);
+            clayConfig.getItemByMessageKey("d_bg").set(black);
             clayConfig.getItemByMessageKey("d_b").set(black);
         }
     }
