@@ -27,3 +27,20 @@ Add 5px padding above and below, and a 20px gap between each element.
 ffmpeg -i "pebble_%04d.png" -vf "palettegen" palette.png
 ffmpeg -framerate 1 -i "pebble_%04d.png" -i palette.png -lavfi paletteuse screenshot.gif
 ```
+
+# Store listing
+## Description
+A minimalist but highly configurable digital watch face written from scratch for the Pebble Time 2.
+
+Shows the day of the week, the month, time (24hr or 12hr) with or without seconds, and the ISO date.
+
+All the colors can be customized. Can vibrate on Bluetooth disconnect (or not).
+
+MIT Licenced
+
+## Release notes
+1.0.0 Version
+
+I think it's feature complete (it has everything I personally want from a watch face).
+
+I think it's stable, it runs great in the emulator, but I don't have a Pebble Time 2 yet (they haven't started shipping them yet), so I haven't been able to test it on real hardware.
