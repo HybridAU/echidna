@@ -5,6 +5,7 @@
 
 typedef struct ClaySettings {
     GColor main_background_color;
+    int display_seconds;
     bool show_seconds;
     bool vibrate_on_bluetooth_disconnect;
 

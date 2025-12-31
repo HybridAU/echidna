@@ -8,6 +8,11 @@
 
 ClaySettings settings;
 
+// display_seconds
+// 0 == Never
+// 1 == Interaction
+// 2 == Always
+
 static void load_default_settings() {
     settings.main_background_color = GColorBlack;
 
@@ -33,6 +38,7 @@ static void load_default_settings() {
     settings.date_background_color = GColorIndigo;
     settings.date_boarder_color = GColorElectricBlue;
 
+    settings.display_seconds = 1;
     settings.show_seconds = true;
     settings.vibrate_on_bluetooth_disconnect = true;
 }
@@ -65,7 +71,27 @@ void settings_inbox_received_handler(DictionaryIterator *iter, void *context) {
     }
     Tuple *show_seconds_t = dict_find(iter, MESSAGE_KEY_sec);
     if (show_seconds_t) {
-        settings.show_seconds = show_seconds_t->value->int32 == 1;
+        if (strcmp(show_seconds_t->value->cstring, "0") == 0) {
+            // Never
+            settings.display_seconds = 0;
+            settings.show_seconds = false;
+        }
+        else if (strcmp(show_seconds_t->value->cstring, "1") == 0) {
+            // Interaction
+            // We set show_seconds to true, and will change it to false after 30 seconds.
+            settings.display_seconds = 1;
+            settings.show_seconds = true;
+        }
+        else if (strcmp(show_seconds_t->value->cstring, "2") == 0) {
+            // Always
+            settings.display_seconds = 2;
+            settings.show_seconds = true;
+        }
+        else {
+            // Something went wrong, set to "Interaction" as the default value.
+            settings.display_seconds = 1;
+            settings.show_seconds = true;
+        }
     }
 
     Tuple *vibrate_on_bluetooth_disconnect_t = dict_find(iter, MESSAGE_KEY_vb_b);

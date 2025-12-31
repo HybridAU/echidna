@@ -54,10 +54,26 @@ module.exports = [
                 "sunlight": false
             },
             {
-                "type": "toggle",
+                "type": "select",
+                "id": "secSelect",
                 "messageKey": "sec",
                 "label": "Show seconds",
-                "defaultValue": true
+                "options": [
+                    {
+                        "label": "Never",
+                        "value": "0"
+                    },
+                    {
+                        "label": "After Interaction",
+                        "value": "1"
+                    },
+                    {
+                        "label": "Always",
+                        "value": "2"
+                    },
+                ],
+                "defaultValue": "1",
+                "description": "Seconds can be displayed, always, never, or after an interaction such as a wrist flick or tap (for 30 seconds)",
             },
             {
                 "type": "toggle",

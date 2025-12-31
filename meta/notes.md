@@ -3,6 +3,18 @@
 
 Width, Height
 
+# Build commands I use all the time
+```shell
+# Clean build and install
+pebble clean && pebble build && pebble wipe && pebble install --emulator emery
+
+# Open the config
+pebble emu-app-config
+
+# Tap the screen (wrist flick)
+pebble emu-tap
+```
+
 # Curl to update settings
 http://localhost:49169/close?%7B%22text_color%22%3A%7B%22value%22%3A5570560%7D%2C%22show_seconds%22%3A%7B%22value%22%3Afalse%7D%7D
 
@@ -29,18 +41,31 @@ ffmpeg -framerate 1 -i "pebble_%04d.png" -i palette.png -lavfi paletteuse screen
 ```
 
 # Store listing
+
+https://apps.rebble.io/en_US/application/691120802ed54b00092c263e
+
 ## Description
 A minimalist but highly configurable digital watch face written from scratch for the Pebble Time 2.
 
-Shows the day of the week, the month, time (24hr or 12hr) with or without seconds, and the ISO date.
+Shows the day of the week, the month, time (24hr or 12hr), and the ISO date.
+
+Seconds can be displayed Always, Never, or after an interaction (wrist flick / tap) for 30 seconds.
 
 All the colors can be customized. Can vibrate on Bluetooth disconnect (or not).
 
 MIT Licenced
 
 ## Release notes
+
+### 1.0.0
 1.0.0 Version
 
 I think it's feature complete (it has everything I personally want from a watch face).
+
+I think it's stable, it runs great in the emulator, but I don't have a Pebble Time 2 yet (they haven't started shipping them yet), so I haven't been able to test it on real hardware.
+
+### 1.0.0
+1.1.0 Version
+Added option to display seconds after wrist flick.
 
 I think it's stable, it runs great in the emulator, but I don't have a Pebble Time 2 yet (they haven't started shipping them yet), so I haven't been able to test it on real hardware.
