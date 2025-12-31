@@ -21,6 +21,7 @@ static TextLayer *s_name_of_month_shadow_layer;
 static TextLayer *s_time_shadow_layer;
 static TextLayer *s_am_pm_shadow_layer;
 static TextLayer *s_seconds_shadow_layer;
+static int show_seconds_remaining = 0;
 
 static void update_time() {
     time_t temp = time(NULL);
@@ -63,6 +64,28 @@ static void update_time() {
 
 static void tick_handler(struct tm *tick_time, TimeUnits units_changed) {
     update_time();
+    // Reduce the time remaining to show seconds
+    if (show_seconds_remaining >= 0 && settings.show_seconds == true && settings.display_seconds == 1) {
+        if (show_seconds_remaining == 0) {
+            settings.show_seconds = false;
+            tick_timer_service_subscribe(MINUTE_UNIT, tick_handler);
+        } else {
+            show_seconds_remaining -= 1;
+        }
+    }
+    if (show_seconds_remaining < 0) {
+        // This shouldn't happen, it should tick down until it hits zero and then stop.
+        // but defencive programming, just incase.
+        show_seconds_remaining = 0;
+    }
+    // Useful for debugging, making sure we don't tick every second when we are not displaying seconds.
+    // APP_LOG(APP_LOG_LEVEL_DEBUG, "Tick: Display %d. Remaining %d.", settings.display_seconds, show_seconds_remaining);
+}
+
+static void accel_tap_handler(AccelAxisType axis, int32_t direction) {
+    show_seconds_remaining = 30;
+    settings.show_seconds = true;
+    tick_timer_service_subscribe(SECOND_UNIT, tick_handler);
 }
 
 static void main_window_load(Window *window) {
@@ -179,14 +202,22 @@ static void main_window_load(Window *window) {
     text_layer_set_font(s_date_layer, fonts_get_system_font(FONT_KEY_LECO_28_LIGHT_NUMBERS));
     text_layer_set_text_alignment(s_date_layer, GTextAlignmentCenter);
     layer_add_child(window_layer, text_layer_get_layer(s_date_layer));
+
+    if (settings.display_seconds == 1) {
+        show_seconds_remaining = 30;
+        settings.show_seconds = true;
+        accel_tap_service_subscribe(accel_tap_handler);
+    } else {
+        accel_tap_service_unsubscribe();
+    }
+    // Register with the TickTimerService
+    tick_timer_service_subscribe(settings.show_seconds ? SECOND_UNIT : MINUTE_UNIT, tick_handler);
 }
 
 static void main_init() {
     main_window_load(main_window);
     // Show the Window on the watch with animated=true
     update_time();
-    // Register with the TickTimerService
-    tick_timer_service_subscribe(settings.show_seconds ? SECOND_UNIT : MINUTE_UNIT, tick_handler);
 }
 
 static void destroy_all_layers() {
@@ -210,12 +241,6 @@ void main_settings_callback() {
     destroy_all_layers();
     main_window_load(main_window);
     update_time();
-
-    if (settings.show_seconds) {
-        tick_timer_service_subscribe(SECOND_UNIT, tick_handler);
-    } else {
-        tick_timer_service_subscribe(MINUTE_UNIT, tick_handler);
-    }
 }
 
 static void deinit() {

@@ -14,10 +14,10 @@ module.exports = function(minified) {
     const folly = "#ff0055"
     const bulgarianRose = "#550000"
 
-    function toggleBackground() {
+    function changeTheme() {
         if (this.get() === "echidna") {
             clayConfig.getItemByMessageKey("bc").set(black);
-            clayConfig.getItemByMessageKey("sec").set(true);
+            clayConfig.getItemByMessageKey("sec").set("1");
             clayConfig.getItemByMessageKey("vb_b").set(true);
             clayConfig.getItemByMessageKey("bat_tc").set(pastelYellow);
             clayConfig.getItemByMessageKey("dow_tc").set(pastelYellow);
@@ -40,7 +40,7 @@ module.exports = function(minified) {
 
         if (this.get() === "mariekondo") {
             clayConfig.getItemByMessageKey("bc").set(white);
-            clayConfig.getItemByMessageKey("sec").set(false);
+            clayConfig.getItemByMessageKey("sec").set("0");
             clayConfig.getItemByMessageKey("vb_b").set(true);
             clayConfig.getItemByMessageKey("bat_tc").set(black);
             clayConfig.getItemByMessageKey("dow_tc").set(white);
@@ -63,7 +63,7 @@ module.exports = function(minified) {
 
         if (this.get() === "matrix") {
             clayConfig.getItemByMessageKey("bc").set(black);
-            clayConfig.getItemByMessageKey("sec").set(true);
+            clayConfig.getItemByMessageKey("sec").set("2");
             clayConfig.getItemByMessageKey("vb_b").set(true);
             clayConfig.getItemByMessageKey("bat_tc").set(brightGreen);
             clayConfig.getItemByMessageKey("dow_tc").set(brightGreen);
@@ -86,7 +86,7 @@ module.exports = function(minified) {
 
         if (this.get() === "defcon") {
             clayConfig.getItemByMessageKey("bc").set(black);
-            clayConfig.getItemByMessageKey("sec").set(true);
+            clayConfig.getItemByMessageKey("sec").set("1");
             clayConfig.getItemByMessageKey("vb_b").set(true);
             clayConfig.getItemByMessageKey("bat_tc").set(folly);
             clayConfig.getItemByMessageKey("dow_tc").set(folly);
@@ -110,8 +110,8 @@ module.exports = function(minified) {
 
     clayConfig.on(clayConfig.EVENTS.AFTER_BUILD, function() {
         const themeSelect = clayConfig.getItemById("themeSelect");
-        toggleBackground.call(themeSelect);
-        themeSelect.on("change", toggleBackground);
+        changeTheme.call(themeSelect);
+        themeSelect.on("change", changeTheme);
     });
 
 };
