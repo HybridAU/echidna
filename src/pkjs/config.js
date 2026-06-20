@@ -49,7 +49,7 @@ module.exports = [
             {
                 "type": "color",
                 "messageKey": "bc",
-                "defaultValue": "0x000000",
+                "defaultValue": "FFFFFF",
                 "label": "Main background color",
                 "sunlight": false
             },
@@ -93,7 +93,7 @@ module.exports = [
             {
                 "type": "color",
                 "messageKey": "bat_tc",
-                "defaultValue": "0xAAFFFF",
+                "defaultValue": "0x000000",
                 "label": "Battery text color",
                 "sunlight": false
             }
@@ -109,28 +109,28 @@ module.exports = [
             {
                 "type": "color",
                 "messageKey": "dow_tc",
-                "defaultValue": "0xAAFFFF",
+                "defaultValue": "0x000000",
                 "label": "Day of week text color",
                 "sunlight": false
             },
             {
                 "type": "color",
                 "messageKey": "dow_ts",
-                "defaultValue": "0x000055",
+                "defaultValue": "0xAAFFFF",
                 "label": "Day of week text shadow color",
                 "sunlight": false
             },
             {
                 "type": "color",
                 "messageKey": "dow_bg",
-                "defaultValue": "0x5500AA",
+                "defaultValue": "0xFFFFFF",
                 "label": "Day of week background color",
                 "sunlight": false
             },
             {
                 "type": "color",
                 "messageKey": "dow_b",
-                "defaultValue": "0x55FFFF",
+                "defaultValue": "0x55AAFF",
                 "label": "Day of week boarder color",
                 "sunlight": false
             }
@@ -146,28 +146,28 @@ module.exports = [
             {
                 "type": "color",
                 "messageKey": "m_tc",
-                "defaultValue": "0xAAFFFF",
+                "defaultValue": "0x000000",
                 "label": "Month text color",
                 "sunlight": false
             },
             {
                 "type": "color",
                 "messageKey": "m_ts",
-                "defaultValue": "0x000055",
+                "defaultValue": "0xAAFFFF",
                 "label": "Month text shadow color",
                 "sunlight": false
             },
             {
                 "type": "color",
                 "messageKey": "m_bg",
-                "defaultValue": "0x5500AA",
+                "defaultValue": "0xFFFFFF",
                 "label": "Month background color",
                 "sunlight": false
             },
             {
                 "type": "color",
                 "messageKey": "m_b",
-                "defaultValue": "0x55FFFF",
+                "defaultValue": "0x55AAFF",
                 "label": "Month boarder color",
                 "sunlight": false
             }
@@ -183,28 +183,28 @@ module.exports = [
             {
                 "type": "color",
                 "messageKey": "t_tc",
-                "defaultValue": "0xAAFFFF",
+                "defaultValue": "0x000000",
                 "label": "Time text color",
                 "sunlight": false
             },
             {
                 "type": "color",
                 "messageKey": "t_ts",
-                "defaultValue": "0x000055",
+                "defaultValue": "0xAAFFFF",
                 "label": "Time text shadow color",
                 "sunlight": false
             },
             {
                 "type": "color",
                 "messageKey": "t_bg",
-                "defaultValue": "0x5500AA",
+                "defaultValue": "0xFFFFFF",
                 "label": "Time background color",
                 "sunlight": false
             },
             {
                 "type": "color",
                 "messageKey": "t_b",
-                "defaultValue": "0x55FFFF",
+                "defaultValue": "0x0055AA",
                 "label": "Time boarder color",
                 "sunlight": false
             }
@@ -220,28 +220,28 @@ module.exports = [
             {
                 "type": "color",
                 "messageKey": "d_tc",
-                "defaultValue": "0xAAFFFF",
+                "defaultValue": "0x000000",
                 "label": "Date text color",
                 "sunlight": false
             },
             {
                 "type": "color",
                 "messageKey": "d_ts",
-                "defaultValue": "0x000055",
+                "defaultValue": "0xAAFFFF",
                 "label": "Date text shadow color",
                 "sunlight": false
             },
             {
                 "type": "color",
                 "messageKey": "d_bg",
-                "defaultValue": "0x5500AA",
+                "defaultValue": "0xFFFFFF",
                 "label": "Date background color",
                 "sunlight": false
             },
             {
                 "type": "color",
                 "messageKey": "d_b",
-                "defaultValue": "0x55FFFF",
+                "defaultValue": "0x55AAFF",
                 "label": "Date boarder color",
                 "sunlight": false
             }

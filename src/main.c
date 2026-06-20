@@ -68,6 +68,9 @@ static void tick_handler(struct tm *tick_time, TimeUnits units_changed) {
     if (show_seconds_remaining >= 0 && settings.show_seconds == true && settings.display_seconds == 1) {
         if (show_seconds_remaining == 0) {
             settings.show_seconds = false;
+            // Call update time once more, so it refreshes the screen with the seconds hidden
+            // rather than waiting until the minute tick to remove them.
+            update_time();
             tick_timer_service_subscribe(MINUTE_UNIT, tick_handler);
         } else {
             show_seconds_remaining -= 1;

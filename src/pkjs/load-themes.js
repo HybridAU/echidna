@@ -4,10 +4,9 @@ module.exports = function(minified) {
 
     const black = "#000000"
     const white = "#FFFFFF"
-    const pastelYellow = "#FFFFAA"
-    const oxfordBlue = "#000055"
-    const indigo = "#5500AA"
-    const electricBlue = "#55FFFF"
+    const cobaltBlue = "#0055AA"
+    const celesteBlue = "#AAFFFF"
+    const pictonBlue = "#55AAFF"
     const brightGreen = "#55FF00"
     const midnightGreen = "#005555"
     const darkGreen = "#005500"
@@ -16,26 +15,26 @@ module.exports = function(minified) {
 
     function changeTheme() {
         if (this.get() === "echidna") {
-            clayConfig.getItemByMessageKey("bc").set(black);
+            clayConfig.getItemByMessageKey("bc").set(white);
             clayConfig.getItemByMessageKey("sec").set("1");
             clayConfig.getItemByMessageKey("vb_b").set(true);
-            clayConfig.getItemByMessageKey("bat_tc").set(pastelYellow);
-            clayConfig.getItemByMessageKey("dow_tc").set(pastelYellow);
-            clayConfig.getItemByMessageKey("dow_ts").set(oxfordBlue);
-            clayConfig.getItemByMessageKey("dow_bg").set(indigo);
-            clayConfig.getItemByMessageKey("dow_b").set(electricBlue);
-            clayConfig.getItemByMessageKey("m_tc").set(pastelYellow);
-            clayConfig.getItemByMessageKey("m_ts").set(oxfordBlue);
-            clayConfig.getItemByMessageKey("m_bg").set(indigo);
-            clayConfig.getItemByMessageKey("m_b").set(electricBlue);
-            clayConfig.getItemByMessageKey("t_tc").set(pastelYellow);
-            clayConfig.getItemByMessageKey("t_ts").set(oxfordBlue);
-            clayConfig.getItemByMessageKey("t_bg").set(indigo);
-            clayConfig.getItemByMessageKey("t_b").set(electricBlue);
-            clayConfig.getItemByMessageKey("d_tc").set(pastelYellow);
-            clayConfig.getItemByMessageKey("d_ts").set(oxfordBlue);
-            clayConfig.getItemByMessageKey("d_bg").set(indigo);
-            clayConfig.getItemByMessageKey("d_b").set(electricBlue);
+            clayConfig.getItemByMessageKey("bat_tc").set(black);
+            clayConfig.getItemByMessageKey("dow_tc").set(black);
+            clayConfig.getItemByMessageKey("dow_ts").set(celesteBlue);
+            clayConfig.getItemByMessageKey("dow_bg").set(white);
+            clayConfig.getItemByMessageKey("dow_b").set(pictonBlue);
+            clayConfig.getItemByMessageKey("m_tc").set(black);
+            clayConfig.getItemByMessageKey("m_ts").set(celesteBlue);
+            clayConfig.getItemByMessageKey("m_bg").set(white);
+            clayConfig.getItemByMessageKey("m_b").set(pictonBlue);
+            clayConfig.getItemByMessageKey("t_tc").set(black);
+            clayConfig.getItemByMessageKey("t_ts").set(celesteBlue);
+            clayConfig.getItemByMessageKey("t_bg").set(white);
+            clayConfig.getItemByMessageKey("t_b").set(cobaltBlue);
+            clayConfig.getItemByMessageKey("d_tc").set(black);
+            clayConfig.getItemByMessageKey("d_ts").set(celesteBlue);
+            clayConfig.getItemByMessageKey("d_bg").set(white);
+            clayConfig.getItemByMessageKey("d_b").set(pictonBlue);
         }
 
         if (this.get() === "mariekondo") {

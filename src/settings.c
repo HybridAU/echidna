@@ -14,29 +14,29 @@ ClaySettings settings;
 // 2 == Always
 
 static void load_default_settings() {
-    settings.main_background_color = GColorBlack;
+    settings.main_background_color = GColorWhite;
 
-    settings.battery_text_color = GColorPastelYellow;
+    settings.battery_text_color = GColorBlack;
 
-    settings.day_of_week_text_color = GColorPastelYellow;
-    settings.day_of_week_text_shadow_color = GColorOxfordBlue;
-    settings.day_of_week_background_color = GColorIndigo;
-    settings.day_of_week_boarder_color = GColorElectricBlue;
+    settings.day_of_week_text_color = GColorBlack;
+    settings.day_of_week_text_shadow_color = GColorCeleste;
+    settings.day_of_week_background_color = GColorWhite;
+    settings.day_of_week_boarder_color = GColorPictonBlue;
 
-    settings.month_text_color = GColorPastelYellow;
-    settings.month_text_shadow_color = GColorOxfordBlue;
-    settings.month_background_color = GColorIndigo;
-    settings.month_boarder_color = GColorElectricBlue;
+    settings.month_text_color = GColorBlack;
+    settings.month_text_shadow_color = GColorCeleste;
+    settings.month_background_color = GColorWhite;
+    settings.month_boarder_color = GColorPictonBlue;
 
-    settings.time_text_color = GColorPastelYellow;
-    settings.time_text_shadow_color = GColorOxfordBlue;
-    settings.time_background_color = GColorIndigo;
-    settings.time_boarder_color = GColorElectricBlue;
+    settings.time_text_color = GColorBlack;
+    settings.time_text_shadow_color = GColorCeleste;
+    settings.time_background_color = GColorWhite;
+    settings.time_boarder_color = GColorDukeBlue;
 
-    settings.date_text_color = GColorPastelYellow;
-    settings.date_text_shadow_color = GColorOxfordBlue;
-    settings.date_background_color = GColorIndigo;
-    settings.date_boarder_color = GColorElectricBlue;
+    settings.date_text_color = GColorBlack;
+    settings.date_text_shadow_color = GColorCeleste;
+    settings.date_background_color = GColorWhite;
+    settings.date_boarder_color = GColorPictonBlue;
 
     settings.display_seconds = 1;
     settings.show_seconds = true;
