@@ -73,7 +73,7 @@ I think it's stable, it runs great in the emulator, but I don't have a Pebble Ti
 ### 1.2.0
 1.2.0 Version
 
-Fixed a bug where seconds were not cleared 30
+Fixed a bug where seconds were not cleared after interaction until next minute tick.
 
 Changed default theme to light, after getting a real device, the contrast ratios
 worked better with black text on a white background. The colours are still fully
